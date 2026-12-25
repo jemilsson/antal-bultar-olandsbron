@@ -22,6 +22,13 @@
           #print axioms OlandsbronBolts.BridgeModel.blog_20k_refuted
           #print axioms OlandsbronBolts.BridgeModel.railings_strict_majority
           #print axioms OlandsbronBolts.baseModel_exact_total
+          #print axioms OlandsbronBolts.BridgeModel1995.total_bolts_1995_bounds
+          #print axioms OlandsbronBolts.BridgeModel1995.nilecity_1995_refuted
+          #print axioms OlandsbronBolts.BridgeModel1995.blog_20k_1995_refuted
+          #print axioms OlandsbronBolts.BridgeModel1995.railings_1995_three_quarters
+          #print axioms OlandsbronBolts.bridge_gained_bolts_1995_to_2026
+          #print axioms OlandsbronBolts.baseModel1995_exact_total
+          #print axioms OlandsbronBolts.base_bolts_added_since_1995
           EOF
           out_log=$(lean OlandsbronBolts.lean 2>&1)
           echo "$out_log"

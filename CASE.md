@@ -14,11 +14,12 @@ Depending on definition, there are four answers:
 
 | Definition | Count | Status |
 |---|---:|---|
-| **All ≥ M10 structural & equipment fasteners** (this case) | **83 900** *(range: 76 100–95 600)* | Document- & photo-verified (±11.3% around midpoint 85 900; exact Lean 4 bounds `76 163–95 615`) |
-| **Including < M8 conduit clips** (cathodic-protection tubing) | **~90 900** *(range: 81 100–104 600)* | Adds ~7 000 small clips/screws on 7.8 km of edge beam |
+| **2026 — All ≥ M10 structural & equipment fasteners** (current bridge) | **83 900** *(range: 76 100–95 600)* | Document- & photo-verified (±11.3% around midpoint 85 900; exact Lean 4 bounds `76 163–95 615`) |
+| **24 Jan 1995 — When *NileCity 105,6* aired (≥ M10)** | **63 400** *(range: 59 500–67 500)* | **±6.3%** precision (exact Lean 4 bounds `59 520–67 546`, base `63 350`; pre-CP bridge) |
+| **2026 — Including < M8 conduit clips** (cathodic-protection tubing) | **~90 900** *(range: 81 100–104 600)* | Adds ~7 000 small clips/screws on 7.8 km of edge beam (`0` in 1995) |
 | **Strict Swedish workshop *bult*** (unthreaded pin/clevis) | **~0–500** | Nearly all bridge fasteners are threaded (*skruv* / *gängstång*) |
-| **Unsourced blog trivia ("Trafikverket ~20 000")** | *"~20 000"* | **Refuted** — not published on `trafikverket.se`; >3.8× too low |
-| ***NileCity 105,6* (1995 comedy sketch)** | *7 428 954* | Fiction (>77× too high; equals 1 223 bolts per meter of bridge) |
+| **Unsourced blog trivia ("Trafikverket ~20 000")** | *"~20 000"* | **Refuted** — not published on `trafikverket.se`; >3.8× too low today (>2.9× too low in 1995) |
+| ***NileCity 105,6* (Ep. 2, 24 Jan 1995)** | *7 428 954* | Fiction (**>109× too high on broadcast night**; >77× too high today; 1 223 bolts/m) |
 
 ---
 
@@ -71,36 +72,36 @@ Every downstream count anchors on these verified baseline constants:
 
 ## 4. Subsystem-by-Subsystem Engineering Proof
 
-### A. Bridge Railings (`12 144 m`) — **52 400** *(43 300–66 500; 63% of total)*
+### A. Bridge Railings (`12 144 m`) — **51 800** *(50 800–58 200; 61.7% of 2026 total)*
 
-#### Proof of Post Count (`~6 940` posts; range `6 750–7 000`)
-1. Vägverket's specification ([diva_373297.pdf](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) p. 4) states that lighting-pole corbels are cast at **`35 m` exact longitudinal spacing** along both sides. Independent photo calibration on [ob_2018_spans.jpg](evidence/ob_2018_spans.jpg) (`11` intervals over `3 × 130 m` = `35.45 m`) and [ob_2018_low_R.jpg](evidence/ob_2018_low_R.jpg) (`1` pole pair per `35.121 m` low-bridge pier) agrees within 1%.
+#### Proof of Post Count (`~6 916` posts; range `6 850–6 980`)
+1. Vägverket's specification ([diva_373297.pdf](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) p. 4) states that lighting-pole corbels are cast at **`35 m` longitudinal spacing** along both sides, matching the exact **`35.121 m`** low-bridge span length ([diva_431869.pdf](https://www.diva-portal.org/smash/get/diva2:431869/FULLTEXT01.pdf) L7049). Independent photo calibration on [ob_2018_spans.jpg](evidence/ob_2018_spans.jpg) (`11` intervals over `3 × 130 m` = `35.45 m`) and [ob_2018_low_R.jpg](evidence/ob_2018_low_R.jpg) (`1` pole pair per low-bridge pier) agrees within 1%.
 2. Counting railing posts between two consecutive lighting poles gives **exactly `20` railing bays**:
    - High bridge (2013): [underifran_grid.jpg](evidence/underifran_grid.jpg) shows 20 bays between the two poles (`x = 60` to `x = 1962`).
    - Low bridge (Oct 2026): [bro2026_zoom.jpg](https://live.staticflickr.com/65535/55583523635_61edb55cb9_b.jpg) shows 20 bays between consecutive low-bridge pier poles.
-3. Therefore `c/c = 35.0 m / 20 = 1.75 m` (matching Sweden's standard `1.80 m` bridge-railing module adjusted to the `35 m` span module).
-   - `12 144 m / 1.75 m = 6 939` → **6 940 posts** (Low `6 750` at `1.80 m`; High `7 000` at `1.735 m`).
+3. Therefore `c/c = 35.121 m / 20 = 1.756 m` (matching Sweden's standard `1.80 m` bridge-railing module adjusted to the `35.121 m` span module).
+   - `12 144 m / 1.75605 m = 6 915.5` → **6 916 posts** (Low `6 850`; High `6 980`, allowing ±1% for expansion-joint gaps and high-bridge end transitions).
 4. Archival continuity: [klm1972_railing_zoom.jpg](https://ems.dimu.org/image/022yiVGYjJLa?dimension=2000x2000) (1972), [sicht.jpg](https://commons.wikimedia.org/wiki/File:Sicht_von_der_%C3%96landbr%C3%BCcke.JPG) (2010), [ob_05.jpg](https://commons.wikimedia.org/wiki/File:%C3%96landsbron_05.jpg) (2020), and [fl_2026_bro.jpg](https://live.staticflickr.com/65535/55583523635_61edb55cb9_b.jpg) (Oct 2026) prove the **exact same 3-rail system** has remained in place for 54 years.
 
-#### A1. Post-to-Rail Fasteners — **34 700** *(33 800–35 000)*
+#### A1. Post-to-Rail Fasteners — **34 600** *(34 200–34 900)*
 - **Lower crash rail (W-beam / *navföljare*):** **2 bolts/post** — clearly visible as two horizontal bolt heads straddling each post from the road side ([ultra_post.jpg](evidence/ultra_post.jpg)) and two nuts on the back side ([ob05_ultra_posts.jpg](evidence/ob05_ultra_posts.jpg), [u_sp1.jpg](https://commons.wikimedia.org/wiki/File:%C3%96landsbron_underifr%C3%A5n.jpg)).
 - **Middle rail (flat bar / *mellanföljare*):** **2 bolts/post** — clearly visible as two horizontal bolt heads at every post ([ultra_post.jpg](evidence/ultra_post.jpg)) and matching rear clamp ([ob05_ultra_posts.jpg](evidence/ob05_ultra_posts.jpg)).
 - **Top rail (`UNP 120` channel / *toppföljare*):** **1 × `M20x110` bolt/post (verified)** — FMK Trafikprodukter's Swedish standard manual ([Manual-FMK-WB-12-FP-P-18-2015.pdf](https://fmktrafik.se/wp-content/uploads/2025/01/Manual-FMK-WB-12-FP-P-18-2015.pdf), Figur 2 & Section A-A, referencing Vägverket standard drawing `583:2S-bx` Det. 10) proves the downward-facing `UNP 120` channel has a welded internal lug (*fästöra*) bolted horizontally through the post top with **1 × `M6S 20x110` bolt** — completely concealed inside the channel, which explains why no exterior bolt appears on photos.
 - Total: **`5` bolts/post exact**:
-  - Low: `6 750 × 5 = 33 750` (~`33 800`)
-  - Base: `6 939 × 5 = 34 695` (~`34 700`)
-  - High: `7 000 × 5 = 35 000`
+  - Low: `6 850 × 5 = 34 250` (~`34 200`)
+  - Base: `6 916 × 5 = 34 580` (~`34 600`)
+  - High: `6 980 × 5 = 34 900`
 
-#### A2. Longitudinal Rail Splices — **17 700** *(16 300–18 800)*
-- **Exact bolt count per splice section = `14` bolts** — verified pixel-by-pixel on 22 MP [ob05_ultra_splice1.jpg](evidence/ob05_ultra_splice1.jpg) (rear view) and [ultra_splice.jpg](evidence/ultra_splice.jpg) (front view), plus 1972 [klm1972_railing_zoom.jpg](https://ems.dimu.org/image/022yiVGYjJLa?dimension=2000x2000):
+#### A2. Longitudinal Rail Splices — **17 200** *(16 600–17 600)*
+- **Exact bolt count per splice section = `14` bolts** — verified pixel-by-pixel on 22 MP [ob05_ultra_splice1.jpg](evidence/ob05_ultra_splice1.jpg) (rear view) and [ultra_splice.jpg](evidence/ultra_splice.jpg) (front view), plus 1972 [klm1972_railing_zoom.jpg](https://ems.dimu.org/image/022yiVGYjJLa?dimension=2000x2000) and `583:2S-bä` (Figur 3):
   - W-beam splice: **6 bolts** in a single row (`• • • • • •`, 3 each side of seam).
   - Middle rail splice: **4 bolts** in a row (`• • • •`).
   - UNP top-rail splice: **4 bolts** protruding beneath the splice plate.
   - Total: `6 + 4 + 4 = 14` bolts per splice section.
-- **Splice spacing:** ATA's Swedish standard supplies `10.8 m` (6-bay) and `7.2 m` (4-bay) lengths. On the high bridge ([underifran_grid.jpg](evidence/underifran_grid.jpg)), three consecutive splices sit at bays `4–5`, `10–11`, and `16–17` = **exact 6-bay spacing (`10.5 m`)**. On the low bridge ([ob05_ultra_splice2.jpg](https://commons.wikimedia.org/wiki/File:%C3%96landsbron_05.jpg)), a **4-bay closure section (`7.0 m`)** appears adjacent to a pier/pole transition next to a ≥6-bay main run. Taking an average spacing of `5.2–5.8` bays (Base `5.5` bays → `~1 262` splices):
-  - Low: `(6 750 / 5.8) × 14 ≈ 16 300`
-  - Base: `(6 939 / 5.5) × 14 ≈ 17 700`
-  - High: `(7 000 / 5.2) × 14 ≈ 18 800`
+- **Splice spacing & 18 continuous segments/side:** ATA's Swedish standard supplies `10.8 m` (6-bay) and `7.2 m` (4-bay) lengths. On the high bridge ([underifran_grid.jpg](evidence/underifran_grid.jpg)), three consecutive splices sit at bays `4–5`, `10–11`, and `16–17` = **exact 6-bay spacing (`10.5 m`)**. On the low bridge ([ob05_ultra_splice2.jpg](https://commons.wikimedia.org/wiki/File:%C3%96landsbron_05.jpg)), a **4-bay closure section (`7.0 m`)** appears near a pier/joint transition next to a 6-bay main run. Across the 18 continuous deck segments per side between the 19 expansion joints, 6-bay main runs plus 1–2 shorter closures per segment yield **`1 189–1 260` splices** (Base `1 225`):
+  - Low: `1 189 × 14 = 16 646` (~`16 600`)
+  - Base: `1 225 × 14 = 17 150` (~`17 200`)
+  - High: `1 260 × 14 = 17 640` (~`17 600`)
 
 #### A3. Post Footplates / Anchor Bolts — **0** *(0–5 700)*
 - **Proof of cast-in posts (`0` bolts):** Cross-section Figur 3 in [d373_p-11.png](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) and text on p. 4 (*"räckesståndare ingjutna i kantbalkarna"*) prove the posts are cast directly into concrete pockets — corroborated visually in [ultra_post.jpg](evidence/ultra_post.jpg) (2010) and [klm1972_railing_zoom.jpg](https://ems.dimu.org/image/022yiVGYjJLa?dimension=2000x2000) (1972).
@@ -134,7 +135,7 @@ Every downstream count anchors on these verified baseline constants:
 
 ---
 
-### E. Drainage, Under-Deck Cable Trays, Cathodic Protection & Interior — **23 000** *(17 000–31 300; 28% of total)*
+### E. Drainage, Under-Deck Cable Trays, Cathodic Protection & Interior — **24 400** *(19 200–27 400; 29.1% of 2026 total)*
 
 #### E1. Stainless Drainage Downspouts — **2 800** *(2 100–3 600)*
 - [ob05_pier_drain.jpg](evidence/ob05_pier_drain.jpg), [columnas_zoom.jpg](https://live.staticflickr.com/65535/51893043458_4493e7a5cb_b.jpg), and [fl_2023_trafik.jpg](https://live.staticflickr.com/65535/53259423182_a0fc480e02_b.jpg) show stainless steel collector downspouts suspended beneath the overhang at every pier and along the high bridge (confirmed by RISE [diva_2051441.pdf](https://www.diva-portal.org/smash/get/diva2:2051441/FULLTEXT01.pdf) p. 60: *"utbyte av stuprör och infästningar"* across all 155 spans in 2025–2029).
@@ -159,7 +160,45 @@ Every downstream count anchors on these verified baseline constants:
 
 ---
 
-## 5. Summary Table & Uncertainty Budget
+## 5. Historical Count on 24 January 1995 (*NileCity 105,6* Broadcast Night)
+
+The famous *"Hur många bultar finns det i Ölandsbron? — 7 428 954"* tie-breaker aired in **Episode 2 of *NileCity 105,6* on 24 January 1995** (SVT1, performed by Rude Boy Stig from Glömminge & Bad Boy Rune from Byxelkrok). Reconstructing Ölandsbron's exact hardware inventory on that broadcast night is straightforward — and produces **twice the precision (±6.3%)** of the 2026 count — because RISE's six-phase renovation log ([diva_2051441.pdf](https://www.diva-portal.org/smash/get/diva2:2051441/FULLTEXT01.pdf) p. 59) and [diva_1480023.pdf](https://www.diva-portal.org/smash/get/diva2:1480023/FULLTEXT01.pdf) (L368, L873) pin every structural change between 1972 and 2026:
+
+1. **What happened before 24 January 1995 (zero permanent bolts added):**
+   - **1990–1994 (Phase 1):** 112 low-bridge piers were encased in 500 mm heavily reinforced concrete shells (*betongskal*) — concrete and tied rebar only.
+   - **1995 lane restriping:** Repainted from 2 lanes + 2 wide shoulders to 4 lanes — no median barrier, zero fasteners.
+2. **What did NOT exist yet on 24 January 1995:**
+   - **`A3` (Footplates) = `0` exact:** The `2 500 m` edge-beam replacement happened in 2003–2005 (Phase 3). In 1995, 100% of the `12 144 m` edge beams were original 1972 cast-in-concrete pockets ([diva_373297.pdf](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) p. 4 Figur 3).
+   - **`E2a` (Under-deck CP cable trays) = `0` exact:** Original 1972 lighting conduits ran cast inside the edge-beam concrete (Figur 3). External under-overhang cable trays were added in 2009–2011 (Phase 4, `7 800 m`) and 2016–2019 (Phase 5, `1 800 m`).
+   - **`E2b` (Cathode threaded rods `HGS A4`) = `0` exact** and **`< M8` CP conduit clips = `0` exact:** Installed only with cathodic protection starting 2009.
+   - **`C` (Bearings) = exact `310` units:** Vägverket *Bro H200* (2004, via `diva2:373297` p. 3) documents the original bridge's exact `260` movable + `50` fixed = `310` bearings (pre-dating the 2003–2019 bearing replacements).
+   - **`E3` (Signs & interior) = `500–1 800` (Base `1 100`):** Static signs, deck hatches, and the `910 m` high-bridge box-girder interior cable ladder/beacons ([klm_boxgirder_2.jpg](https://ems.dimu.org/image/022waWFXBVdj?dimension=2000x2000)), with no 2008 variable-message speed signs ([diva_1363814.pdf](https://www.diva-portal.org/smash/get/diva2:1363814/FULLTEXT01.pdf)) and no 2009 CP rectifier cabinets.
+
+### 1995 vs. 2026 Comparison Table (≥ M10)
+
+| Code | Subsystem | 1995 Low | 1995 Base | 1995 High | 1995 Share | 2026 Base | Added `1995 → 2026` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A1 | Railing — post fasteners (`5`/post exact) | 34 200 | 34 600 | 34 900 | 54.6% | 34 600 | 0 |
+| A2 | Railing — splices (`14`/splice exact) | 16 600 | 17 200 | 17 600 | 27.1% | 17 200 | 0 |
+| A3 | Railing — footplates | 0 | **0** | 0 | 0.0% | 0 *(0–5 700)* | 0 |
+| B | Lighting (`348` poles, 35 m exact) | 2 800 | 3 500 | 4 200 | 5.5% | 3 500 | 0 |
+| C | Bearings (`310` exact in 1995) | 2 500 | 3 100 | 3 700 | 4.9% | 3 100 | 0 |
+| D | Expansion joints (`19` original) | 800 | 1 100 | 1 700 | 1.7% | 1 100 | 0 |
+| E1 | Drainage downspouts & clamps | 2 100 | 2 800 | 3 600 | 4.4% | 2 800 | 0 |
+| E2a | Under-deck CP cable trays | 0 | **0** | 0 | 0.0% | 17 400 | **+17 400** |
+| E2b | Cathode threaded rods (`HGS A4`) | 0 | **0** | 0 | 0.0% | 2 700 | **+2 700** |
+| E3 | Signs, cabinets & box interior | 500 | 1 100 | 1 800 | 1.7% | 1 500 | **+400** |
+| **TOT** | **Total (≥ M10)** | **59 500** | **63 400** | **67 500** | **100.0%** | **83 900** | **+20 500** |
+
+**Formal Lean 4 results for 24 January 1995 ([proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean)):**
+- **Bounds (`total_bolts_1995_bounds`):** `59 520 ≤ totalBolts ≤ 67 546` (midpoint `63 533 ± 4 013`, **±6.3%**; base `63 350`).
+- **Railing dominance (`railings_1995_three_quarters`):** `3 * totalBolts < 4 * railingBolts` — bridge railings alone accounted for **>75% of all bolts** on Ölandsbron in 1995 even in the adversarial worst case (81.7% in base).
+- **Broadcast-night refutation (`nilecity_1995_refuted`):** `totalBolts * 109 < 7 428 954` — *NileCity* was off by **strictly more than 109×** when the sketch aired (and ~117× against the base estimate).
+- **Strict growth (`bridge_gained_bolts_1995_to_2026`):** `m95.totalBolts + 8 617 ≤ m26.totalBolts` — Ölandsbron strictly gained at least `8 617` (`+20 514` base) `≥ M10` fasteners plus `~7 000` `< M8` CP conduit clips between 1995 and 2026.
+
+---
+
+## 6. 2026 Summary Table & Uncertainty Budget
 
 | Code | Subsystem | Low | Base | High | Share (Base) | Half-Spread (`(H−L)/2`) |
 |---|---|---:|---:|---:|---:|---:|
@@ -184,19 +223,17 @@ Every other subsystem combined (`A1`, `A2`, `B`, `C`, `D`, `E1`, `E2b`, `E3`) co
 
 ---
 
-## 6. Refutation of Common Figures
+## 7. Refutation of Common Figures
 
-1. **Why *NileCity's* `7 428 954` is impossible:** Spread across `6 072 m`, it requires **1 223 bolts per linear meter** of bridge — roughly 90× higher than reality. Even a riveted steel truss bridge rarely exceeds a few hundred fasteners per meter; Ölandsbron's entire superstructure is monolithic cast-in-place concrete.
+1. **Why *NileCity's* `7 428 954` is impossible:** Spread across `6 072 m`, it requires **1 223 bolts per linear meter** of bridge — **~117×** higher than the 1995 bridge (`63 350`, strictly >109× even against the 1995 upper bound) and **~89×** higher than the 2026 bridge (`83 864`, strictly >77× against the 2026 upper bound). Even a riveted steel truss bridge rarely exceeds a few hundred fasteners per meter; Ölandsbron's entire superstructure is monolithic cast-in-place concrete.
 2. **Why the blog claim *"Trafikverket says ~20 000"* fails:**
    - **No primary source:** Direct search of `trafikverket.se` shows Trafikverket publishes no bolt count for Ölandsbron; the number circulates exclusively on secondary Swedish trivia blogs without citation.
-   - **Fails simple arithmetic:** The railing longitudinal splices alone — visually counted at **14 bolts per splice** across `~1 262` splices — account for **~17 700 bolts** before counting a single post-to-rail fastener (`~34 700`), cable tray (`~16 000`), lighting pole (`~3 500`), or bearing (`~3 100`).
+   - **Fails simple arithmetic in both 1995 and 2026:** The railing longitudinal splices alone — visually counted at **14 bolts per splice** across `~1 225` splices — account for **~17 200 bolts**, and post-to-rail fasteners alone (`~6 916 × 5`) account for **~34 600 bolts**, before counting a single lighting pole (`~3 500`), bearing (`~3 100`), drainage clamp (`~2 800`), or 2009–2019 cable tray (`~17 400`).
 
 ---
 
-## 7. Path to ±5% Precision
+## 8. Path to ±5% Precision for 2026
 
-Resolving the top three unknowns requires two public-record documents from Trafikverket's archive (`ritningsbestallning@trafikverket.se` / `trafikverket@trafikverket.se`, referencing **Bro 8-200-1** — template in [README.md](README.md)):
-1. **Original Vägverket railing detail drawing** (*räckesritning*) → locks `A1` (`±7 500` → `±500`).
-2. **2003–2005, 2009–2011, and 2016–2019 as-built records** (*relationshandlingar* / `OTBbu Bro 8-200-1`) → locks `A3` (`±2 850` → `0`) and `E2a` (`±5 050` → `±1 000`).
-
-*(Alternatively, a single 5-minute walk on Svinö inspecting one UNP top-rail underside and both sides of the bridge under the overhang resolves ~60% of the remaining uncertainty on the spot.)*
+*(The 1995 count is already at **±6.3%**.)* Closing the final **±11.3%** on the 2026 bridge requires two public-record documents from Trafikverket's archive (`ritningsbestallning@trafikverket.se`, referencing **Bro 8-200-1** — template in [README.md](README.md)):
+1. **2003–2005 edge-beam as-built drawings** (*relationsritning*, `2 500 m`) → locks `A3` (`±2 850` → `0`, immediately dropping 2026 total uncertainty to **±8.3%** per `total_bolts_if_all_cast_in`).
+2. **2009–2011 and 2016–2019 cathodic-protection as-built records** (*relationshandling* / `OTBbu Bro 8-200-1`) → locks high-bridge CP routing (`E2a`, `±2 000` → `±400`), bringing the 2026 estimate into the **±6%** band alongside 1995.

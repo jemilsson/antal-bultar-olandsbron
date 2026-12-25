@@ -149,31 +149,109 @@ def build_model() -> list[LineItem]:
     return [a1, a2, a3, b, c, d, e1, e2a, e2b, e3]
 
 
-def run_tests() -> None:
-    items = build_model()
-    for it in items:
-        assert 0 <= it.low <= it.base <= it.high, f"Invalid ordering in {it}"
+def build_model_1995() -> list[LineItem]:
+    """Historical model for 24 January 1995 (NileCity 105,6, Ep. 2 broadcast night).
+
+    In Jan 1995, the only major renovation since 1972 had been recasting concrete shells
+    around 112 low-bridge piers (1990-1994; zero permanent bolts). All 12 144 m of railing
+    posts were original cast-in pockets (A3 = 0 exact), original electrical conduits ran
+    inside the concrete edge beams (E2a = 0, E2b = 0, < M8 CP clips = 0 exact), and the
+    bridge carried its exact 310 original bearings (260 movable + 50 fixed).
+    """
+    posts_low, posts_base, posts_high = 6850, round(RAILING_LENGTH_M / POST_SPACING_M), 6980
+    assert posts_base == 6916
+
+    a1 = LineItem(
+        "A1",
+        "Railing — post fasteners (5/post exact)",
+        round100(posts_low * BOLTS_PER_POST_EXACT),
+        round100(posts_base * BOLTS_PER_POST_EXACT),
+        round100(posts_high * BOLTS_PER_POST_EXACT),
+        "~6 916 posts (1.756 m c/c) x 5 exact (unchanged 1972-2026)",
+    )
+    a2 = LineItem(
+        "A2",
+        "Railing — splices (14/splice exact)",
+        round100(1189 * SPLICE_BOLTS_EXACT),
+        round100(1225 * SPLICE_BOLTS_EXACT),
+        round100(1260 * SPLICE_BOLTS_EXACT),
+        "1 189-1 260 splices x 14 exact (6+4+4)",
+    )
+    a3 = LineItem(
+        "A3",
+        "Railing — footplates",
+        0,
+        0,
+        0,
+        "100% original 1972 cast-in pockets (pre-2003-05 replacement)",
+    )
+    poles = 348
+    b = LineItem(
+        "B",
+        "Lighting (348 poles, 35 m c/c)",
+        round100(poles * 8),
+        round100(poles * 10),
+        round100(poles * 12),
+        "Original 1972 4-bolt flanges + arm/fixture/hatch",
+    )
+    c = LineItem(
+        "C",
+        "Bearings (310 exact original units)",
+        round100(310 * 8),
+        round100(310 * 10),
+        round100(310 * 12),
+        "260 movable + 50 fixed (Vägverket Bro H200, 2004)",
+    )
+    d = LineItem(
+        "D",
+        "Expansion joints (19 original 1972)",
+        round100(EXPANSION_JOINTS * 40),
+        round100(EXPANSION_JOINTS * 60),
+        round100(EXPANSION_JOINTS * 90),
+        "All 19 original joints (replaced in 2003-2005)",
+    )
+    e1 = LineItem(
+        "E1",
+        "Drainage (downspouts & clamps)",
+        2100,
+        2800,
+        3600,
+        "Original downspouts + clamps across 155 spans",
+    )
+    e2a = LineItem(
+        "E2a",
+        "Under-deck cable trays (CP)",
+        0,
+        0,
+        0,
+        "None in 1995 (cables cast in concrete; CP added 2009-2019)",
+    )
+    e2b = LineItem(
+        "E2b",
+        "Cathode threaded rods (HGS A4)",
+        0,
+        0,
+        0,
+        "None in 1995 (added with CP in 2009-2019)",
+    )
+    e3 = LineItem(
+        "E3",
+        "Static signs & 910 m box interior",
+        500,
+        1100,
+        1800,
+        "No VMS (2008) or CP rectifier cabinets (2009)",
+    )
+
+    return [a1, a2, a3, b, c, d, e1, e2a, e2b, e3]
+
+
+def print_table(title: str, items: list[LineItem], extra_note: str) -> tuple[int, int, int]:
     tot_low = sum(i.low for i in items)
     tot_base = sum(i.base for i in items)
     tot_high = sum(i.high for i in items)
-    assert 74_000 <= tot_low <= 78_000, f"Unexpected low total: {tot_low}"
-    assert 82_000 <= tot_base <= 86_000, f"Unexpected base total: {tot_base}"
-    assert 93_000 <= tot_high <= 98_000, f"Unexpected high total: {tot_high}"
-    railing_base = sum(i.base for i in items if i.code.startswith("A"))
-    assert 0.55 < railing_base / tot_base < 0.70, "Railing share out of expected range"
-    print("All model assertions passed.")
 
-
-def main() -> None:
-    if "--test" in sys.argv:
-        run_tests()
-        return
-
-    items = build_model()
-    tot_low = sum(i.low for i in items)
-    tot_base = sum(i.base for i in items)
-    tot_high = sum(i.high for i in items)
-
+    print(f"\n=== {title} ===")
     print(f"{'Code':<4} {'Subsystem':<40} {'Low':>7} {'Base':>7} {'High':>7} {'Share':>6}")
     print("-" * 76)
     for it in items:
@@ -184,8 +262,56 @@ def main() -> None:
 
     mid = (tot_low + tot_high) / 2.0
     half = (tot_high - tot_low) / 2.0
-    print(f"\nMidpoint: {mid:,.0f} +/- {half:,.0f} (+/- {100.0 * half / mid:.1f}%)")
-    print("Optional < M8 CP conduit clips (7.8 km): ~7,000 (5,000 - 9,000)")
+    print(f"Midpoint: {mid:,.0f} +/- {half:,.0f} (+/- {100.0 * half / mid:.1f}%)")
+    print(extra_note)
+    return tot_low, tot_base, tot_high
+
+
+def run_tests() -> None:
+    items_2026 = build_model()
+    for it in items_2026:
+        assert 0 <= it.low <= it.base <= it.high, f"Invalid ordering in {it}"
+    tot_low = sum(i.low for i in items_2026)
+    tot_base = sum(i.base for i in items_2026)
+    tot_high = sum(i.high for i in items_2026)
+    assert 74_000 <= tot_low <= 78_000, f"Unexpected 2026 low total: {tot_low}"
+    assert 82_000 <= tot_base <= 86_000, f"Unexpected 2026 base total: {tot_base}"
+    assert 93_000 <= tot_high <= 98_000, f"Unexpected 2026 high total: {tot_high}"
+    railing_base = sum(i.base for i in items_2026 if i.code.startswith("A"))
+    assert 0.55 < railing_base / tot_base < 0.70, "2026 railing share out of expected range"
+
+    items_1995 = build_model_1995()
+    for it in items_1995:
+        assert 0 <= it.low <= it.base <= it.high, f"Invalid ordering in 1995 {it}"
+    low95 = sum(i.low for i in items_1995)
+    base95 = sum(i.base for i in items_1995)
+    high95 = sum(i.high for i in items_1995)
+    assert low95 == 59_500, f"Unexpected 1995 low total: {low95}"
+    assert base95 == 63_400, f"Unexpected 1995 base total: {base95}"
+    assert high95 == 67_500, f"Unexpected 1995 high total: {high95}"
+    railing_base95 = sum(i.base for i in items_1995 if i.code.startswith("A"))
+    assert 0.80 < railing_base95 / base95 < 0.85, "1995 railing share out of expected range"
+    assert high95 < tot_low, "2026 minimum must strictly exceed 1995 maximum"
+    assert base95 * 115 < 7_428_954, "NileCity 1995 claim must be >115x base"
+    print("All model assertions passed (2026 + 1995 NileCity era).")
+
+
+def main() -> None:
+    if "--test" in sys.argv:
+        run_tests()
+        return
+
+    _, base26, _ = print_table(
+        "Ölandsbron 2026 (Current — Post-2003-2019 Renovations & CP)",
+        build_model(),
+        "Optional < M8 CP conduit clips (7.8 km): ~7,000 (5,000 - 9,000)",
+    )
+    _, base95, _ = print_table(
+        "Ölandsbron 24 Jan 1995 (NileCity 105,6 Ep. 2 Broadcast Night)",
+        build_model_1995(),
+        "Optional < M8 CP conduit clips: 0 (no cathodic protection until 2009)",
+    )
+    print(f"\nDelta (1995 -> 2026, Base >= M10): +{base26 - base95:,d} fasteners (+~7,000 < M8 CP clips)")
 
 
 if __name__ == "__main__":
