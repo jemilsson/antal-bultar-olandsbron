@@ -2,7 +2,7 @@
 # Formal Verification of the Bolt Count of Ölandsbron (Bro 8-200-1)
 
 Machine-checked Lean 4 proof establishing tight upper and lower bounds on the
-number of >= M10 structural and equipment fasteners in Ölandsbron at two eras:
+number of >= M8 structural and equipment fasteners in Ölandsbron at two eras:
 
 1. **2026 (current bridge, post-CP renovations):** `79 326–97 864` (±10.5%, base `87 300`),
    narrowing to `79 326–92 150` (**±7.5%**) if 2003–2005 edge beams kept cast-in posts,
@@ -53,7 +53,7 @@ theorem post_spacing_exact_mm : postSpacingMm = 1756 := by decide
 
 theorem nominal_post_count : railingLengthMm / postSpacingMm = 6915 := by decide
 
-/-- Any empirically admissible instantiation of Ölandsbron's >= M10 fasteners.
+/-- Any empirically admissible instantiation of Ölandsbron's >= M8 fasteners.
 Every bound is directly backed by CASE.md and SOURCES.md. -/
 structure BridgeModel where
   -- A. Bridge railings (12 144 m)
@@ -165,7 +165,7 @@ theorem nonRailingBolts_bounds (m : BridgeModel) :
   omega
 
 /-- Main Theorem: Every admissible 2026 model of Ölandsbron has between
-79 326 and 97 864 structural and equipment fasteners (>= M10) — ±10.5%. -/
+79 326 and 97 864 structural and equipment fasteners (>= M8) — ±10.5%. -/
 theorem total_bolts_bounds (m : BridgeModel) :
     79326 ≤ m.totalBolts ∧ m.totalBolts ≤ 97864 := by
   have ⟨hr1, hr2⟩ := m.railingBolts_bounds
@@ -225,7 +225,7 @@ theorem post_bolts_alone_beat_20k (m : BridgeModel) :
 
 /-- Dominance Theorem: Even under the adversarial worst case (minimum railings
 combined with maximum everything else), bridge railings strictly exceed 50%
-of all >= M10 fasteners on Ölandsbron. -/
+of all >= M8 fasteners on Ölandsbron. -/
 theorem railings_strict_majority (m : BridgeModel) :
     m.totalBolts < 2 * m.railingBolts := by
   have ⟨hr1, _⟩ := m.railingBolts_bounds
@@ -289,7 +289,7 @@ original 1972 electrical conduits ran inside the cast-in concrete edge beams
 
 def bearings1995Exact : Nat := 310 -- 260 movable + 50 fixed (Vägverket Bro H200, 2004)
 
-/-- Any empirically admissible instantiation of Ölandsbron's >= M10 fasteners
+/-- Any empirically admissible instantiation of Ölandsbron's >= M8 fasteners
 on 24 January 1995 (*NileCity 105,6*, Ep. 2 broadcast night). -/
 structure BridgeModel1995 where
   -- A. Bridge railings (12 144 m; 100% original 1972 cast-in posts -> 0 footplates)
@@ -354,7 +354,7 @@ theorem nonRailingBolts_1995_bounds (m : BridgeModel1995) :
 
 /-- Main 1995 Theorem: On 24 January 1995 (NileCity Ep. 2 broadcast night),
 Ölandsbron held between 59 032 and 65 810 structural and equipment fasteners
-(>= M10) — ±5.4% precision around midpoint 62 421. -/
+(>= M8) — ±5.4% precision around midpoint 62 421. -/
 theorem total_bolts_1995_bounds (m : BridgeModel1995) :
     59032 ≤ m.totalBolts ∧ m.totalBolts ≤ 65810 := by
   have ⟨hr1, hr2⟩ := m.railingBolts_1995_bounds
@@ -381,7 +381,7 @@ theorem blog_20k_1995_refuted (m : BridgeModel1995) :
 
 /-- 1995 Dominance Theorem: Even under the adversarial worst case (minimum railings
 combined with maximum everything else), bridge railings strictly exceeded 75%
-of all >= M10 fasteners on Ölandsbron in January 1995. -/
+of all >= M8 fasteners on Ölandsbron in January 1995. -/
 theorem railings_1995_three_quarters (m : BridgeModel1995) :
     3 * m.totalBolts < 4 * m.railingBolts := by
   have ⟨hr1, _⟩ := m.railingBolts_1995_bounds
@@ -393,7 +393,7 @@ end BridgeModel1995
 
 /-- Cross-Era Theorem: Even comparing the maximum possible 1995 bridge against
 the minimum possible 2026 bridge, Ölandsbron strictly gained at least 13 516
-structural/equipment fasteners (>= M10) during the 2003–2019 renovations. -/
+structural/equipment fasteners (>= M8) during the 2003–2019 renovations. -/
 theorem bridge_gained_bolts_1995_to_2026 (m95 : BridgeModel1995) (m26 : BridgeModel) :
     m95.totalBolts + 13516 ≤ m26.totalBolts := by
   have ⟨_, h95hi⟩ := m95.total_bolts_1995_bounds

@@ -263,7 +263,7 @@ def print_table(title: str, items: list[LineItem], extra_note: str) -> tuple[int
         share = 100.0 * it.base / tot_base
         print(f"{it.code:<4} {it.name:<40} {it.low:>7,d} {it.base:>7,d} {it.high:>7,d} {share:>5.1f}%")
     print("-" * 76)
-    print(f"{'TOT':<4} {'Total (>= M10 structural & equipment)':<40} {tot_low:>7,d} {tot_base:>7,d} {tot_high:>7,d} {100.0:>5.1f}%")
+    print(f"{'TOT':<4} {'Total (>= M8 structural & equipment)':<40} {tot_low:>7,d} {tot_base:>7,d} {tot_high:>7,d} {100.0:>5.1f}%")
 
     mid = (tot_low + tot_high) / 2.0
     half = (tot_high - tot_low) / 2.0
@@ -316,7 +316,7 @@ def main() -> None:
         build_model_1995(),
         "Optional < M8 CP conduit clips: 0 (no cathodic protection until 2009)",
     )
-    print(f"\nDelta (1995 -> 2026, Base >= M10): +{base26 - base95:,d} fasteners (+~7,000 < M8 CP clips)")
+    print(f"\nDelta (1995 -> 2026, Base >= M8): +{base26 - base95:,d} fasteners (+~7,000 < M8 CP clips)")
 
 
 if __name__ == "__main__":

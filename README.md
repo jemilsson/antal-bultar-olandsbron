@@ -9,7 +9,7 @@ Humanity built frontier AI, interactive theorem provers, and high-resolution dig
 We have instead resolved an older, more culturally urgent Scandinavian open problem:
 
 > **The *Antal Bultar i Ölandsbron* Problem** (*"Hur många bultar är det i Ölandsbron?"*)  
-> Determine the total number $B(t)$ of structural and equipment fasteners ($\ge \text{M10}$) installed on Ölandsbron (`Bro 8-200-1`, 6 072 m, opened 30 September 1972) at epoch $t$, and decide the two historic conjectures in the Swedish literature.
+> Determine the total number $B(t)$ of structural and equipment fasteners ($\ge \text{M8}$) installed on Ölandsbron (`Bro 8-200-1`, 6 072 m, opened 30 September 1972) at epoch $t$, and decide the two historic conjectures in the Swedish literature.
 
 This repository combines **primary Swedish bridge-engineering reports** (Vägverket, RISE, KTH, LiU), **1972 construction archives**, **22-megapixel bolt-by-bolt photo forensics** (2006–2026), a **reproducible Python model**, and a **machine-checked Lean 4 formal proof** (zero `sorry`, zero custom axioms) to settle the problem for both **24 January 1995** and **2026**.
 
@@ -17,14 +17,14 @@ This repository combines **primary Swedish bridge-engineering reports** (Vägver
 
 ## 1. Formal Statement & Historic Conjectures
 
-Let $B(t) \in \mathbb{N}$ denote the total count of permanent mechanical fasteners ($\ge \text{M10}$ bolts, screws, anchor bolts, and structural threaded rods) installed on `Bro 8-200-1` at year $t$ (excluding concrete rebar, prestressing wedges, temporary scaffolding, and internal electronics screws). Two historic claims dominate the literature:
+Let $B(t) \in \mathbb{N}$ denote the total count of permanent mechanical fasteners ($\ge \text{M8}$ bolts, screws, anchor bolts, and structural threaded rods) installed on `Bro 8-200-1` at year $t$ (excluding concrete rebar, prestressing wedges, temporary scaffolding, and internal electronics screws). Two historic claims dominate the literature:
 
 1. **Conjecture I (*The NileCity Conjecture*, 24 January 1995):** Broadcast on SVT1 in *NileCity 105,6*, Episode 2 (Killinggänget — Rude Boy Stig from Glömminge & Bad Boy Rune from Byxelkrok):
    $$B(1995) = 7\,428\,954$$
 2. **Conjecture II (*The Folklore 20k Conjecture*, c. 2000s–2022):** Widely circulated across Swedish trivia blogs and 50th-anniversary listicles (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), variably attributed without citation to *Vägverket* or *Trafikverket*:
    $$B(t) \approx 20\,000$$
 
-*(Remark on official terminology: When asked around Ölandsbron's 50th anniversary in 2022, Trafikverket press officer Felicia Danielsson sidestepped the counting problem via strict Swedish mechanical taxonomy — noting that the bridge contains zero unthreaded **bultar**, because its fasteners are threaded **skruvar**. In this paper we count all threaded structural/equipment fasteners $\ge \text{M10}$ and report the strict unthreaded pin count separately.)*
+*(Remark on official terminology: When asked around Ölandsbron's 50th anniversary in 2022, Trafikverket press officer Felicia Danielsson sidestepped the counting problem via strict Swedish mechanical taxonomy — noting that the bridge contains zero unthreaded **bultar**, because its fasteners are threaded **skruvar**. In this paper we count all threaded structural/equipment fasteners $\ge \text{M8}$ and report the strict unthreaded pin count separately.)*
 
 ---
 
@@ -42,14 +42,14 @@ Under all empirically verified engineering constraints documented in [CASE.md](C
   $$2.95 \cdot 20\,000 < B(1995), \qquad 3.95 \cdot 20\,000 < B(2026)$$
   *NileCity* was off by **more than 112×** on broadcast night (and **>75×** today). The Folklore 20k Conjecture is off by **more than 2.95×** in 1995 and **more than 3.95×** today.
 - **Theorem IV (Monotonic Bolt Growth, 1995 → 2026):**
-  $$B(2026) - B(1995) \ge 13\,516 \qquad (\text{Base: } +25\,054\;\text{fasteners } \ge \text{M10})$$
+  $$B(2026) - B(1995) \ge 13\,516 \qquad (\text{Base: } +25\,054\;\text{fasteners } \ge \text{M8})$$
 
 ### Summary Verdict Table
 
 | Definition / Claim | Count | Status |
 |---|---:|---|
-| **Epoch 2026 — All $\ge \text{M10}$ structural & equipment fasteners** | **87 300** *(proved: **79 326–97 864**, ±10.5%)* | Current bridge (post-2003–2019 renovations & cathodic protection) |
-| **Epoch 1995 (24 Jan 1995) — When *NileCity* aired ($\ge \text{M10}$)** | **62 300** *(proved: **59 032–65 810**, **±5.4%**)* | Pre-CP bridge; nearly twice as tight as 2026 |
+| **Epoch 2026 — All $\ge \text{M8}$ structural & equipment fasteners** | **87 300** *(proved: **79 326–97 864**, ±10.5%)* | Current bridge (post-2003–2019 renovations & cathodic protection) |
+| **Epoch 1995 (24 Jan 1995) — When *NileCity* aired ($\ge \text{M8}$)** | **62 300** *(proved: **59 032–65 810**, **±5.4%**)* | Pre-CP bridge; nearly twice as tight as 2026 |
 | **Epoch 2026 — Including $<\text{M8}$ CP conduit clips** | **~94 300** *(range: 84 200–106 800)* | Adds ~7 000 small clips along 7.8 km of edge beam (`0` in 1995) |
 | **Strict Swedish workshop *bult*** (unthreaded pin/clevis) | **~0–500** | Matches Felicia Danielsson's 2022 taxonomy note (*skruv* vs. *bult*) |
 | **Conjecture II — Folklore *"~20 000"*** (unsourced blogs) | *"~20 000"* | **Disproved (>3.95× too low today; >2.95× too low in 1995).** Not published by Trafikverket. |
@@ -107,7 +107,7 @@ and removes the 2016–2019 high-bridge Y-downspouts, 2008 VMS signs, and 2009 r
 
 ---
 
-## 5. Complete Subsystem Breakdown ($\ge \text{M10}$)
+## 5. Complete Subsystem Breakdown ($\ge \text{M8}$)
 
 ### Epoch 2026 (Current Bridge)
 
@@ -123,7 +123,7 @@ and removes the 2016–2019 high-bridge Y-downspouts, 2008 VMS signs, and 2009 r
 | E2a | Under-deck cable trays (`9.6–12.1 km`, 4-bolt brackets) | 17 300 | 21 700 | 22 000 | 24.9% |
 | E2b | Cathode threaded rods (`Ahlsell HGS A4`, `9.6 km` CP) | 2 500 | 2 700 | 3 200 | 3.1% |
 | E3 | Signs (`6` VMS + `4` fixed), `6` rectifiers & box interior | 900 | 1 400 | 1 900 | 1.6% |
-| **TOT** | **Total ($\ge \text{M10}$ structural & equipment)** | **79 200** | **87 300** | **97 800** | **100.0%** |
+| **TOT** | **Total ($\ge \text{M8}$ structural & equipment)** | **79 200** | **87 300** | **97 800** | **100.0%** |
 
 *(Rounded to the nearest 100; unrounded Lean 4 bounds in [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean): `79 326–97 864`, base `87 300`.)*
 
@@ -140,7 +140,7 @@ and removes the 2016–2019 high-bridge Y-downspouts, 2008 VMS signs, and 2009 r
 | E2a | Under-deck CP cable trays | **0** | 0–0 | 21 700 | **+21 700** *(2009–2019)* |
 | E2b | Cathode threaded rods (`HGS A4`) | **0** | 0–0 | 2 700 | **+2 700** *(2009–2019)* |
 | E3 | Signs, cabinets & box interior | 900 | 600–1 300 | 1 400 | **+500** *(6 VMS & 6 rectifiers)* |
-| **TOT** | **Total ($\ge \text{M10}$)** | **62 300** | **59 000–65 800** *(±5.4%)* | **87 300** | **+25 000** *(+~7 000 $<\text{M8}$ clips)* |
+| **TOT** | **Total ($\ge \text{M8}$)** | **62 300** | **59 000–65 800** *(±5.4%)* | **87 300** | **+25 000** *(+~7 000 $<\text{M8}$ clips)* |
 
 *(Unrounded Lean 4 bounds for 24 Jan 1995: `59 032–65 810`, base `62 246`, midpoint `62 421 ± 3 389` = **±5.4%**.)*
 
@@ -209,12 +209,12 @@ nix develop -c python3 estimate.py
 - **Open Problem A (`A3`, ±2 857):** Did the $2\,500\text{ m}$ of edge beams replaced in 2003–2005 reuse cast-in pockets ($0$) or adopt 4-bolt footplates ($+5\,714$)? Resolving cast-in drops 2026 uncertainty to **±7.5%**.
 - **Open Problem B (`E2a`, ±2 333):** Does the continuous under-deck cable tray run across both sides of those $2\,500\text{ m}$ ($12.1\text{ km}$) or break ($9.6\text{ km}$)? Resolving both A and B brings 2026 uncertainty to **±4.9%**.
 
-If you live near Kalmar with a camera — or want to file a Swedish *offentlighetsprincipen* request with Trafikverket (`ritningsbestallning@trafikverket.se`, referencing **Bro 8-200-1**) — Pull Requests that narrow the Lean 4 bounds are very welcome.
+If you live near Kalmar with a camera — or want to file a Swedish *offentlighetsprincipen* request with Trafikverket (`trafikverket@trafikverket.se`, referencing **Bro 8-200-1**) — Pull Requests that narrow the Lean 4 bounds are very welcome.
 
 <details>
 <summary>Ready-to-send Trafikverket public-records request (Swedish)</summary>
 
-> **Till:** `ritningsbestallning@trafikverket.se`  
+> **Till:** `trafikverket@trafikverket.se`  
 > **Ämne:** Begäran om allmän handling – ritningar och relationshandlingar för Ölandsbron (Bro 8-200-1)
 >
 > Hej,

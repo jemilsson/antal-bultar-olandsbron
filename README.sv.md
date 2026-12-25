@@ -9,7 +9,7 @@ Mänskligheten byggde avancerad AI, interaktiva bevisassistenter och högupplös
 Vi har i stället valt att lösa ett äldre och för Sverige mer brådskande öppet problem:
 
 > ***Antal Bultar i Ölandsbron*-problemet** (*"Hur många bultar är det i Ölandsbron?"*)  
-> Bestäm det totala antalet $B(t)$ konstruktions- och utrustningsfästelement ($\ge \text{M10}$) på Ölandsbron (`Bro 8-200-1`, 6 072 m, invigd 30 september 1972) vid tidpunkt $t$, och avgör de två historiska förmodandena i den svenska litteraturen.
+> Bestäm det totala antalet $B(t)$ konstruktions- och utrustningsfästelement ($\ge \text{M8}$) på Ölandsbron (`Bro 8-200-1`, 6 072 m, invigd 30 september 1972) vid tidpunkt $t$, och avgör de två historiska förmodandena i den svenska litteraturen.
 
 Det här repot kombinerar **svenska brotekniska primärrapporter** (Vägverket, RISE, KTH, LiU), **byggfoton från 1972**, **22-megapixel bult-för-bult-fotoforensik** (2006–2026), en **reproducerbar Python-modell** och ett **maskinverifierat formellt bevis i Lean 4** (noll `sorry`, noll egna axiom) för både **24 januari 1995** och **2026**.
 
@@ -17,14 +17,14 @@ Det här repot kombinerar **svenska brotekniska primärrapporter** (Vägverket, 
 
 ## 1. Formell problemformulering och historiska förmodanden
 
-Låt $B(t) \in \mathbb{N}$ beteckna det totala antalet permanenta mekaniska fästelement ($\ge \text{M10}$ bultar, skruvar, ankarskruvar och bärande gängstänger) monterade på `Bro 8-200-1` vid år $t$ (exklusive betongarmering, spännkabelkilar, tillfälliga hängställningar och interna elektronikskruvar). Två historiska påståenden dominerar litteraturen:
+Låt $B(t) \in \mathbb{N}$ beteckna det totala antalet permanenta mekaniska fästelement ($\ge \text{M8}$ bultar, skruvar, ankarskruvar och bärande gängstänger) monterade på `Bro 8-200-1` vid år $t$ (exklusive betongarmering, spännkabelkilar, tillfälliga hängställningar och interna elektronikskruvar). Två historiska påståenden dominerar litteraturen:
 
 1. **Förmodande I (*NileCity-förmodandet*, 24 januari 1995):** Sändes i SVT1 i *NileCity 105,6*, avsnitt 2 (Killinggänget — Rude Boy Stig från Glömminge och Bad Boy Rune från Byxelkrok):
    $$B(1995) = 7\,428\,954$$
 2. **Förmodande II (*20 000-folkloren*, ca 2000-talet–2022):** Cirkulerar brett på svenska triviasajter, forum och 50-årsartiklar (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), omväxlande tillskrivet *Vägverket* eller *Trafikverket* utan primärkälla:
    $$B(t) \approx 20\,000$$
 
-*(Anmärkning om verkstadsterminologi: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsterminologi — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. I denna studie räknar vi samtliga gängade konstruktions- och utrustningsfästelement $\ge \text{M10}$ och redovisar strikta ogängade bultar separat.)*
+*(Anmärkning om verkstadsterminologi: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsterminologi — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. I denna studie räknar vi samtliga gängade konstruktions- och utrustningsfästelement $\ge \text{M8}$ och redovisar strikta ogängade bultar separat.)*
 
 ---
 
@@ -42,14 +42,14 @@ Under samtliga empiriskt verifierade ingenjörsbegränsningar i [CASE.md](CASE.m
   $$2{,}95 \cdot 20\,000 < B(1995), \qquad 3{,}95 \cdot 20\,000 < B(2026)$$
   *NileCity* låg **mer än 112× för högt** när avsnittet sändes (och **>75×** idag). 20 000-folkloren ligger **mer än 2,95× för lågt** redan 1995 och **mer än 3,95× för lågt** idag.
 - **Sats IV (Strikt bulttillväxt, 1995 → 2026):**
-  $$B(2026) - B(1995) \ge 13\,516 \qquad (\text{Bas: } +25\,054\;\text{fästelement } \ge \text{M10})$$
+  $$B(2026) - B(1995) \ge 13\,516 \qquad (\text{Bas: } +25\,054\;\text{fästelement } \ge \text{M8})$$
 
 ### Sammanfattande dom
 
 | Definition / påstående | Antal | Status |
 |---|---:|---|
-| **Epok 2026 — Samtliga $\ge \text{M10}$ konstruktions- & utrustningsfästelement** | **87 300** *(bevisat: **79 326–97 864**, ±10,5 %)* | Nuvarande bro (efter 2003–2019 års renoveringar & katodiskt skydd) |
-| **Epok 1995 (24 jan 1995) — När *NileCity* sändes ($\ge \text{M10}$)** | **62 300** *(bevisat: **59 032–65 810**, **±5,4 %**)* | Före katodiskt skydd; nästan dubbelt så snäva gränser som 2026 |
+| **Epok 2026 — Samtliga $\ge \text{M8}$ konstruktions- & utrustningsfästelement** | **87 300** *(bevisat: **79 326–97 864**, ±10,5 %)* | Nuvarande bro (efter 2003–2019 års renoveringar & katodiskt skydd) |
+| **Epok 1995 (24 jan 1995) — När *NileCity* sändes ($\ge \text{M8}$)** | **62 300** *(bevisat: **59 032–65 810**, **±5,4 %**)* | Före katodiskt skydd; nästan dubbelt så snäva gränser som 2026 |
 | **Epok 2026 — Inklusive $<\text{M8}$ klammer för katodiskt skydd** | **~94 300** *(intervall: 84 200–106 800)* | Lägger till ~7 000 små klammer längs 7,8 km kantbalk (`0` år 1995) |
 | **Strikt svensk verkstads-*bult*** (ogängad sprint) | **~0–500** | Stämmer med Felicia Danielssons terminologiska svar 2022 (*skruv* vs. *bult*) |
 | **Förmodande II — Folkloren *"~20 000"*** (okällade bloggar) | *"~20 000"* | **Motbevisat (>3,95× för lågt idag; >2,95× för lågt 1995).** Publiceras ej av Trafikverket. |
@@ -107,7 +107,7 @@ Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års vari
 
 ---
 
-## 5. Fullständig delsystemuppdelning ($\ge \text{M10}$)
+## 5. Fullständig delsystemuppdelning ($\ge \text{M8}$)
 
 ### Epok 2026 (Nuvarande bro)
 
@@ -123,7 +123,7 @@ Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års vari
 | E2a | Kabelstegar under brobanan (`9,6–12,1 km`, 4-bultskonsoler) | 17 300 | 21 700 | 22 000 | 24,9 % |
 | E2b | Katodgängstänger (`Ahlsell HGS A4`, `9,6 km` KS) | 2 500 | 2 700 | 3 200 | 3,1 % |
 | E3 | Skyltar (`6` VMS + `4` fasta), `6` likriktarskåp & lådbalk inuti | 900 | 1 400 | 1 900 | 1,6 % |
-| **TOT** | **Totalt ($\ge \text{M10}$ konstruktion & utrustning)** | **79 200** | **87 300** | **97 800** | **100,0 %** |
+| **TOT** | **Totalt ($\ge \text{M8}$ konstruktion & utrustning)** | **79 200** | **87 300** | **97 800** | **100,0 %** |
 
 *(Avrundat till närmaste 100-tal; oavrundade exakta gränser i [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean): `79 326–97 864`, bas `87 300`.)*
 
@@ -140,7 +140,7 @@ Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års vari
 | E2a | Kabelstegar under brobanan (KS) | **0** | 0–0 | 21 700 | **+21 700** *(2009–2019)* |
 | E2b | Katodgängstänger (`HGS A4`) | **0** | 0–0 | 2 700 | **+2 700** *(2009–2019)* |
 | E3 | Skyltar, skåp & högbrons lådbalk | 900 | 600–1 300 | 1 400 | **+500** *(6 VMS & 6 likriktare)* |
-| **TOT** | **Totalt ($\ge \text{M10}$)** | **62 300** | **59 000–65 800** *(±5,4 %)* | **87 300** | **+25 000** *(+~7 000 $<\text{M8}$-klammer)* |
+| **TOT** | **Totalt ($\ge \text{M8}$)** | **62 300** | **59 000–65 800** *(±5,4 %)* | **87 300** | **+25 000** *(+~7 000 $<\text{M8}$-klammer)* |
 
 *(Oavrundade exakta Lean 4-gränser för 24 jan 1995: `59 032–65 810`, bas `62 246`, mittpunkt `62 421 ± 3 389` = **±5,4 %**.)*
 
@@ -209,12 +209,12 @@ nix develop -c python3 estimate.py
 - **Öppet problem A (`A3`, ±2 857):** Behöll de $2\,500\text{ m}$ kantbalk som byttes 2003–2005 ingjutna ståndarfickor ($0$) eller gick man över till 4-bultade fotplattor ($+5\,714$)? Bekräftade ingjutna fickor sänker osäkerheten till **±7,5 %**.
 - **Öppet problem B (`E2a`, ±2 333):** Löper den kontinuerliga kabelstegen på båda sidor även längs dessa $2\,500\text{ m}$ ($12{,}1\text{ km}$) eller bryts den ($9{,}6\text{ km}$)? Bekräftas både A och B sjunker osäkerheten till **±4,9 %**.
 
-Bor du nära Kalmar med kamera — eller vill du skicka in en begäran enligt offentlighetsprincipen till Trafikverket (`ritningsbestallning@trafikverket.se`, ange **Bro 8-200-1**) — är Pull Requests som snävar åt Lean 4-gränserna varmt välkomna.
+Bor du nära Kalmar med kamera — eller vill du skicka in en begäran enligt offentlighetsprincipen till Trafikverket (`trafikverket@trafikverket.se`, ange **Bro 8-200-1**) — är Pull Requests som snävar åt Lean 4-gränserna varmt välkomna.
 
 <details>
 <summary>Färdig begäran om allmän handling till Trafikverket</summary>
 
-> **Till:** `ritningsbestallning@trafikverket.se`  
+> **Till:** `trafikverket@trafikverket.se`  
 > **Ämne:** Begäran om allmän handling – ritningar och relationshandlingar för Ölandsbron (Bro 8-200-1)
 >
 > Hej,

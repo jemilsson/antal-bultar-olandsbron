@@ -14,8 +14,8 @@ Depending on definition, there are four answers:
 
 | Definition | Count | Status |
 |---|---:|---|
-| **2026 — All ≥ M10 structural & equipment fasteners** (current bridge) | **87 300** *(range: 79 200–97 800)* | Document- & photo-verified (±10.5% around midpoint 88 595; exact Lean 4 bounds `79 326–97 864`) |
-| **24 Jan 1995 — When *NileCity 105,6* aired (≥ M10)** | **62 300** *(range: 59 000–65 800)* | **±5.4%** precision (exact Lean 4 bounds `59 032–65 810`, base `62 246`; pre-CP bridge) |
+| **2026 — All ≥ M8 structural & equipment fasteners** (current bridge) | **87 300** *(range: 79 200–97 800)* | Document- & photo-verified (±10.5% around midpoint 88 595; exact Lean 4 bounds `79 326–97 864`) |
+| **24 Jan 1995 — When *NileCity 105,6* aired (≥ M8)** | **62 300** *(range: 59 000–65 800)* | **±5.4%** precision (exact Lean 4 bounds `59 032–65 810`, base `62 246`; pre-CP bridge) |
 | **2026 — Including < M8 conduit clips** (cathodic-protection tubing) | **~94 300** *(range: 84 200–106 800)* | Adds ~7 000 small clips/screws on 7.8 km of edge beam (`0` in 1995) |
 | **Strict Swedish workshop *bult*** (unthreaded pin/clevis) | **~0–500** | Nearly all bridge fasteners are threaded (*skruv* / *gängstång*) |
 | **Unsourced blog trivia ("Trafikverket ~20 000")** | *"~20 000"* | **Refuted** — not published on `trafikverket.se`; >3.95× too low today (>2.95× too low in 1995) |
@@ -26,7 +26,7 @@ Depending on definition, there are four answers:
 ## 2. Scope, Definitions & Methodology
 
 ### Inclusion & Exclusion Rules
-- **Included (Primary total, ≥ M10):** Threaded bolts, screws, anchor bolts, and structural threaded rods (`gängstänger`) in bridge railings, lighting poles, bridge bearings, expansion joints, stainless drainage hangers, under-deck cable trays, cathodic-protection cathode studs, signage/cabinets, and high-bridge box-girder interior hardware.
+- **Included (Primary total, ≥ M8):** Threaded bolts, screws, anchor bolts, and structural threaded rods (`gängstänger`) in bridge railings, lighting poles, bridge bearings, expansion joints, stainless drainage hangers, under-deck cable trays, cathodic-protection cathode studs, signage/cabinets, and high-bridge box-girder interior hardware.
 - **Reported separately (< M8):** Small wall clips and junction-box screws for the white cathodic-protection anode conduit along the outer edge beam.
 - **Excluded:** Concrete rebar (tied/welded), prestressing tendon wedges (conical friction grips, not bolts), temporary scaffolding (e.g., Layher FlexDeck used during 2025–2029 repairs), and internal screws inside LED fixtures, cameras, and electronics enclosures.
 
@@ -176,7 +176,7 @@ The famous *"Hur många bultar finns det i Ölandsbron? — 7 428 954"* tie-brea
    - **`C` (Bearings) = exact `310` units:** Vägverket *Bro H200* (2004, via `diva2:373297` p. 3) documents the original bridge's exact `260` movable + `50` fixed = `310` bearings.
    - **`E3` (Signs & interior) = `600–1 300` (Base `900`):** Static signs (`4` fixed `90` signs + bridge signs), deck hatches, and the `910 m` high-bridge box-girder interior cable ladder/beacons ([klm_boxgirder_2.jpg](https://ems.dimu.org/image/022waWFXBVdj?dimension=2000x2000)), with no 2008 VMS speed signs ([diva_1363814.pdf](https://www.diva-portal.org/smash/get/diva2:1363814/FULLTEXT01.pdf)) and no 2009 CP rectifier cabinets.
 
-### 1995 vs. 2026 Comparison Table (≥ M10)
+### 1995 vs. 2026 Comparison Table (≥ M8)
 
 | Code | Subsystem | 1995 Low | 1995 Base | 1995 High | 1995 Share | 2026 Base | Added `1995 → 2026` |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -190,13 +190,13 @@ The famous *"Hur många bultar finns det i Ölandsbron? — 7 428 954"* tie-brea
 | E2a | Under-deck CP cable trays | 0 | **0** | 0 | 0.0% | 21 700 | **+21 700** |
 | E2b | Cathode threaded rods (`HGS A4`) | 0 | **0** | 0 | 0.0% | 2 700 | **+2 700** |
 | E3 | Signs, cabinets & box interior | 600 | 900 | 1 300 | 1.4% | 1 400 | **+500** |
-| **TOT** | **Total (≥ M10)** | **59 000** | **62 300** | **65 800** | **100.0%** | **87 300** | **+25 000** |
+| **TOT** | **Total (≥ M8)** | **59 000** | **62 300** | **65 800** | **100.0%** | **87 300** | **+25 000** |
 
 **Formal Lean 4 results for 24 January 1995 ([proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean)):**
 - **Bounds (`total_bolts_1995_bounds`):** `59 032 ≤ totalBolts ≤ 65 810` (midpoint `62 421 ± 3 389`, **±5.4%**; base `62 246`).
 - **Railing dominance (`railings_1995_three_quarters`):** `3 * totalBolts < 4 * railingBolts` — bridge railings alone accounted for **>75% of all bolts** on Ölandsbron in 1995 even in the adversarial worst case (83.1% in base).
 - **Broadcast-night refutation (`nilecity_1995_refuted`):** `totalBolts * 112 < 7 428 954` — *NileCity* was off by **strictly more than 112×** when the sketch aired (and ~119× against the base estimate).
-- **Strict growth (`bridge_gained_bolts_1995_to_2026`):** `m95.totalBolts + 13 516 ≤ m26.totalBolts` — Ölandsbron strictly gained at least `13 516` (`+25 054` base) `≥ M10` fasteners plus `~7 000` `< M8` CP conduit clips between 1995 and 2026.
+- **Strict growth (`bridge_gained_bolts_1995_to_2026`):** `m95.totalBolts + 13 516 ≤ m26.totalBolts` — Ölandsbron strictly gained at least `13 516` (`+25 054` base) `≥ M8` fasteners plus `~7 000` `< M8` CP conduit clips between 1995 and 2026.
 
 ---
 
@@ -214,7 +214,7 @@ The famous *"Hur många bultar finns det i Ölandsbron? — 7 428 954"* tie-brea
 | E2a | Under-deck cable trays (`9.6–12.1 km`, 4-bolt brackets) | 17 300 | 21 700 | 22 000 | 24.9% | **±2 350** |
 | E2b | Cathode threaded rods (`HGS A4`, `9.6 km` CP) | 2 500 | 2 700 | 3 200 | 3.1% | ±350 |
 | E3 | Signs (`6` VMS + `4` fixed), `6` rectifiers & box interior | 900 | 1 400 | 1 900 | 1.6% | ±500 |
-| **TOT** | **Total (≥ M10 structural & equipment)** | **79 200** | **87 300** | **97 800** | **100.0%** | **±9 300 (±10.5%)** |
+| **TOT** | **Total (≥ M8 structural & equipment)** | **79 200** | **87 300** | **97 800** | **100.0%** | **±9 300 (±10.5%)** |
 
 ### What Drives the Remaining ±10.5% Spread (2026)
 Two bounded unknowns now account for **56% of the remaining uncertainty** (`5 200 / 9 300`):
@@ -236,6 +236,6 @@ Every other subsystem combined (`A1`, `A2`, `B`, `C`, `D`, `E1`, `E2b`, `E3`) co
 
 ## 8. Path to ±5% Precision for 2026
 
-*(The 1995 count is already at **±5.4%**.)* Closing the final **±10.5%** on the 2026 bridge requires two public-record documents from Trafikverket's archive (`ritningsbestallning@trafikverket.se`, referencing **Bro 8-200-1** — template in [README.md](README.md)):
+*(The 1995 count is already at **±5.4%**.)* Closing the final **±10.5%** on the 2026 bridge requires two public-record documents from Trafikverket's archive (`trafikverket@trafikverket.se`, referencing **Bro 8-200-1** — template in [README.md](README.md)):
 1. **2003–2005 edge-beam as-built drawings** (*relationsritning*, `2 500 m`) → locks `A3` (`±2 850` → `0`, immediately dropping 2026 total uncertainty to **±7.5%** per `total_bolts_if_all_cast_in`).
 2. **2009–2011 and 2016–2019 cathodic-protection as-built records** (*relationshandling* / `OTBbu Bro 8-200-1`) → locks total cable-tray run length (`E2a`, `±2 350` → `±300`), bringing the 2026 estimate below **±5%** (`total_bolts_if_cast_in_and_full_tray`: **±4.9%**).
