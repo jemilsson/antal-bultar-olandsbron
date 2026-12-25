@@ -22,7 +22,7 @@ All files below are stored locally under `sources/` and were inspected directly 
 - **ATA Bygg- och Markprodukter / FMK Trafikprodukter** (`FMK-WB1.8` / Swedish standard W-profile bridge railing): standard `1.8 m` post spacing, `10.8 / 9.0 / 7.2 / 5.4 m` rail lengths, `M16`/`M20` fastener grades, `UNP 120` top rail.
 - **W-Tech** (`w-tech.se`): identifies all **19** expansion joints on `Bro 8-200-1` as **Maurer D180–D360**.
 - **SBUF / Smart Belysning**: **412 LED fixtures** replaced during adaptive lighting upgrade (covers the 348 bridge poles plus approaches).
-- **Trafikverket (`trafikverket.se`) check:** Direct site search confirmed Trafikverket does **not** publish the "~20 000 bolts" figure; that number comes solely from secondary trivia blogs (`mittoland.se`, `husbilsresa.se`, `hur.se`).
+- **Trafikverket (`trafikverket.se`) & Folklore `"~20 000"` provenance audit:** Direct search of `trafikverket.se`, DiVA, and Swedish press archives confirmed neither Vägverket nor Trafikverket has ever published a `"20 000 bolts"` estimate. The figure is circular folklore across secondary trivia sites (`mittoland.se`, `husbilsresa.se` *"Ölandsbron 50 år"*, `hur.se` Dec 2022, `swedishnomad.com`, `kopingsvik.info`, `fragbite.se`) with zero primary citation. When Trafikverket press officer **Felicia Danielsson** answered the question around the bridge's 50th anniversary (2022), she replied via strict Swedish mechanical taxonomy (*zero* unthreaded *bultar*, since the bridge uses threaded *skruvar*).
 
 ---
 
