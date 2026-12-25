@@ -1,0 +1,11 @@
+# Large downloaded third-party PDFs & photos (all URLs cataloged in SOURCES.md)
+sources/
+
+# Build & tool artifacts
+result
+result-*
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
