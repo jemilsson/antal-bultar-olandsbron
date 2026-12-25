@@ -4,11 +4,13 @@
 Machine-checked Lean 4 proof establishing tight upper and lower bounds on the
 number of >= M10 structural and equipment fasteners in Ölandsbron at two eras:
 
-1. **2026 (current bridge, post-CP renovations):** `76 163–95 615` (±11.3%, base `83 864`),
-   narrowing to `76 163–89 901` (±8.3%) if 2003–2005 edge beams kept cast-in posts.
-2. **24 January 1995 (*NileCity 105,6*, Ep. 2 broadcast night):** `59 520–67 546`
-   (**±6.3%**, base `63 350`) — strictly tighter because the 2003–2005 edge-beam
-   replacement and 2009–2019 cathodic-protection cable trays did not yet exist.
+1. **2026 (current bridge, post-CP renovations):** `79 326–97 864` (±10.5%, base `87 300`),
+   narrowing to `79 326–92 150` (**±7.5%**) if 2003–2005 edge beams kept cast-in posts,
+   and `83 592–92 150` (**±4.9%**) if both cast-in and full-bridge continuous cable tray.
+2. **24 January 1995 (*NileCity 105,6*, Ep. 2 broadcast night):** `59 032–65 810`
+   (**±5.4%**, base `62 246`) — strictly tighter because the 2003–2005 edge-beam
+   replacement, 2009–2019 cathodic-protection cable trays, and 2016–2019 high-bridge
+   Y-shaped drainage downspouts did not yet exist.
 
 All bounds are empirically verified from:
 - Vägverket Bro H200 (2004) / OTBbu Bro 8-200-1 (2009) via LiU thesis `diva2:373297`
@@ -76,22 +78,22 @@ structure BridgeModel where
   h_splices_lo : 1189 ≤ splices
   h_splices_hi : splices ≤ 1260
   h_foot_hi : footplateBolts ≤ 5714
-  h_pole_lo : 8 ≤ boltsPerPole
-  h_pole_hi : boltsPerPole ≤ 12
+  h_pole_lo : 7 ≤ boltsPerPole
+  h_pole_hi : boltsPerPole ≤ 10
   h_bear_lo : 310 ≤ bearings
   h_bear_hi : bearings ≤ 340
   h_bpb_lo : 8 ≤ boltsPerBearing
   h_bpb_hi : boltsPerBearing ≤ 12
   h_joint_lo : 40 ≤ boltsPerJoint
   h_joint_hi : boltsPerJoint ≤ 90
-  h_drain_lo : 2100 ≤ drainageBolts
-  h_drain_hi : drainageBolts ≤ 3600
-  h_tray_lo : 14114 ≤ cableTrayBolts
-  h_tray_hi : cableTrayBolts ≤ 18095
-  h_rod_lo : 2229 ≤ cathodeRodBolts
+  h_drain_lo : 1980 ≤ drainageBolts
+  h_drain_hi : drainageBolts ≤ 3240
+  h_tray_lo : 17334 ≤ cableTrayBolts
+  h_tray_hi : cableTrayBolts ≤ 22000
+  h_rod_lo : 2540 ≤ cathodeRodBolts
   h_rod_hi : cathodeRodBolts ≤ 3200
-  h_misc_lo : 800 ≤ miscBolts
-  h_misc_hi : miscBolts ≤ 2500
+  h_misc_lo : 900 ≤ miscBolts
+  h_misc_hi : miscBolts ≤ 1900
 
 namespace BridgeModel
 
@@ -131,7 +133,7 @@ theorem railingBolts_bounds (m : BridgeModel) :
   omega
 
 theorem lightingBolts_bounds (m : BridgeModel) :
-    2784 ≤ m.lightingBolts ∧ m.lightingBolts ≤ 4176 := by
+    2436 ≤ m.lightingBolts ∧ m.lightingBolts ≤ 3480 := by
   have h1 := m.h_pole_lo
   have h2 := m.h_pole_hi
   unfold lightingBolts lightingPolesOnBridge
@@ -151,7 +153,7 @@ theorem jointBolts_bounds (m : BridgeModel) :
   omega
 
 theorem nonRailingBolts_bounds (m : BridgeModel) :
-    25267 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 37361 := by
+    28430 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 39610 := by
   have ⟨hl1, hl2⟩ := m.lightingBolts_bounds
   have ⟨hb1, hb2⟩ := m.bearingBolts_bounds
   have ⟨hj1, hj2⟩ := m.jointBolts_bounds
@@ -162,37 +164,54 @@ theorem nonRailingBolts_bounds (m : BridgeModel) :
   unfold nonRailingBolts
   omega
 
-/-- Main Theorem: Every admissible model of Ölandsbron has between
-76 163 and 95 615 structural and equipment fasteners (>= M10) — ±11.3%. -/
+/-- Main Theorem: Every admissible 2026 model of Ölandsbron has between
+79 326 and 97 864 structural and equipment fasteners (>= M10) — ±10.5%. -/
 theorem total_bolts_bounds (m : BridgeModel) :
-    76163 ≤ m.totalBolts ∧ m.totalBolts ≤ 95615 := by
+    79326 ≤ m.totalBolts ∧ m.totalBolts ≤ 97864 := by
   have ⟨hr1, hr2⟩ := m.railingBolts_bounds
   have ⟨hn1, hn2⟩ := m.nonRailingBolts_bounds
   unfold totalBolts
   omega
 
-/-- Conditional Theorem: If the 2003–2005 replaced edge beams kept cast-in posts
-(footplateBolts = 0), total uncertainty drops to single-digit precision (±8.3%). -/
+/-- Conditional Theorem 1: If the 2003–2005 replaced edge beams kept cast-in posts
+(footplateBolts = 0), total 2026 uncertainty drops to ±7.5%. -/
 theorem total_bolts_if_all_cast_in (m : BridgeModel) (h : m.footplateBolts = 0) :
-    76163 ≤ m.totalBolts ∧ m.totalBolts ≤ 89901 := by
+    79326 ≤ m.totalBolts ∧ m.totalBolts ≤ 92150 := by
   have ⟨hp1, hp2⟩ := m.postBolts_bounds
   have ⟨hs1, hs2⟩ := m.spliceBolts_bounds
   have ⟨hn1, hn2⟩ := m.nonRailingBolts_bounds
   unfold totalBolts railingBolts
   omega
 
+/-- Conditional Theorem 2: If edge beams are cast-in AND the continuous under-deck
+cable tray spans the full ~12 km bridge (>= 21 600 bolts), 2026 uncertainty reaches ±4.9%. -/
+theorem total_bolts_if_cast_in_and_full_tray (m : BridgeModel)
+    (h1 : m.footplateBolts = 0) (h2 : 21600 ≤ m.cableTrayBolts) :
+    83592 ≤ m.totalBolts ∧ m.totalBolts ≤ 92150 := by
+  have ⟨hp1, hp2⟩ := m.postBolts_bounds
+  have ⟨hs1, hs2⟩ := m.spliceBolts_bounds
+  have ⟨hl1, hl2⟩ := m.lightingBolts_bounds
+  have ⟨hb1, hb2⟩ := m.bearingBolts_bounds
+  have ⟨hj1, hj2⟩ := m.jointBolts_bounds
+  have hd1 := m.h_drain_lo; have hd2 := m.h_drain_hi
+  have ht2 := m.h_tray_hi
+  have hr1 := m.h_rod_lo;   have hr2 := m.h_rod_hi
+  have hm1 := m.h_misc_lo;  have hm2 := m.h_misc_hi
+  unfold totalBolts railingBolts nonRailingBolts
+  omega
+
 /-- Formal refutation of NileCity 105,6 (7 428 954):
-Even the worst-case upper bound is more than 77x smaller. -/
+Even the worst-case 2026 upper bound is strictly more than 75x smaller. -/
 theorem nilecity_refuted (m : BridgeModel) :
-    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 77 < nileCityClaim := by
+    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 75 < nileCityClaim := by
   have ⟨_, hhi⟩ := m.total_bolts_bounds
   unfold nileCityClaim
   omega
 
 /-- Formal refutation of the unsourced "~20 000" trivia claim:
-Even the worst-case lower bound is strictly more than 3.8x larger. -/
+Even the worst-case 2026 lower bound is strictly more than 3.95x larger. -/
 theorem blog_20k_refuted (m : BridgeModel) :
-    19 * blogTriviaClaim < 5 * m.totalBolts := by
+    79 * blogTriviaClaim < 20 * m.totalBolts := by
   have ⟨hlo, _⟩ := m.total_bolts_bounds
   unfold blogTriviaClaim
   omega
@@ -222,14 +241,14 @@ def baseModel : BridgeModel where
   posts := 6916
   splices := 1225
   footplateBolts := 0
-  boltsPerPole := 10
+  boltsPerPole := 8
   bearings := 310
   boltsPerBearing := 10
   boltsPerJoint := 60
-  drainageBolts := 2800
-  cableTrayBolts := 17371
+  drainageBolts := 2736
+  cableTrayBolts := 21667
   cathodeRodBolts := 2743
-  miscBolts := 1500
+  miscBolts := 1400
   h_posts_lo := by decide
   h_posts_hi := by decide
   h_splices_lo := by decide
@@ -252,7 +271,7 @@ def baseModel : BridgeModel where
   h_misc_lo := by decide
   h_misc_hi := by decide
 
-theorem baseModel_exact_total : baseModel.totalBolts = 83864 := by decide
+theorem baseModel_exact_total : baseModel.totalBolts = 87300 := by decide
 
 /-!
 ## Historical Verification: 24 January 1995 (*NileCity 105,6*, Episode 2)
@@ -290,16 +309,16 @@ structure BridgeModel1995 where
   h_posts_hi : posts ≤ 6980
   h_splices_lo : 1189 ≤ splices
   h_splices_hi : splices ≤ 1260
-  h_pole_lo : 8 ≤ boltsPerPole
-  h_pole_hi : boltsPerPole ≤ 12
+  h_pole_lo : 7 ≤ boltsPerPole
+  h_pole_hi : boltsPerPole ≤ 10
   h_bpb_lo : 8 ≤ boltsPerBearing
   h_bpb_hi : boltsPerBearing ≤ 12
   h_joint_lo : 40 ≤ boltsPerJoint
   h_joint_hi : boltsPerJoint ≤ 90
-  h_drain_lo : 2100 ≤ drainageBolts
-  h_drain_hi : drainageBolts ≤ 3600
-  h_misc_lo : 500 ≤ miscBolts
-  h_misc_hi : miscBolts ≤ 1800
+  h_drain_lo : 1860 ≤ drainageBolts
+  h_drain_hi : drainageBolts ≤ 3060
+  h_misc_lo : 600 ≤ miscBolts
+  h_misc_hi : miscBolts ≤ 1300
 
 namespace BridgeModel1995
 
@@ -323,7 +342,7 @@ theorem railingBolts_1995_bounds (m : BridgeModel1995) :
   omega
 
 theorem nonRailingBolts_1995_bounds (m : BridgeModel1995) :
-    8624 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 15006 := by
+    8136 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 13270 := by
   have hl1 := m.h_pole_lo;  have hl2 := m.h_pole_hi
   have hb1 := m.h_bpb_lo;   have hb2 := m.h_bpb_hi
   have hj1 := m.h_joint_lo; have hj2 := m.h_joint_hi
@@ -334,28 +353,28 @@ theorem nonRailingBolts_1995_bounds (m : BridgeModel1995) :
   omega
 
 /-- Main 1995 Theorem: On 24 January 1995 (NileCity Ep. 2 broadcast night),
-Ölandsbron held between 59 520 and 67 546 structural and equipment fasteners
-(>= M10) — single-digit ±6.3% precision around midpoint 63 533. -/
+Ölandsbron held between 59 032 and 65 810 structural and equipment fasteners
+(>= M10) — ±5.4% precision around midpoint 62 421. -/
 theorem total_bolts_1995_bounds (m : BridgeModel1995) :
-    59520 ≤ m.totalBolts ∧ m.totalBolts ≤ 67546 := by
+    59032 ≤ m.totalBolts ∧ m.totalBolts ≤ 65810 := by
   have ⟨hr1, hr2⟩ := m.railingBolts_1995_bounds
   have ⟨hn1, hn2⟩ := m.nonRailingBolts_1995_bounds
   unfold totalBolts
   omega
 
 /-- Formal 1995 refutation of NileCity 105,6 (7 428 954):
-On broadcast night, the sketch was off by strictly more than 109x even against
+On broadcast night, the sketch was off by strictly more than 112x even against
 our worst-case upper bound. -/
 theorem nilecity_1995_refuted (m : BridgeModel1995) :
-    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 109 < nileCityClaim := by
+    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 112 < nileCityClaim := by
   have ⟨_, hhi⟩ := m.total_bolts_1995_bounds
   unfold nileCityClaim
   omega
 
 /-- Even in 1995 (before cathodic protection), the unsourced "~20 000" trivia
-claim was strictly more than 2.9x too low. -/
+claim was strictly more than 2.95x too low. -/
 theorem blog_20k_1995_refuted (m : BridgeModel1995) :
-    29 * blogTriviaClaim < 10 * m.totalBolts := by
+    59 * blogTriviaClaim < 20 * m.totalBolts := by
   have ⟨hlo, _⟩ := m.total_bolts_1995_bounds
   unfold blogTriviaClaim
   omega
@@ -373,10 +392,10 @@ theorem railings_1995_three_quarters (m : BridgeModel1995) :
 end BridgeModel1995
 
 /-- Cross-Era Theorem: Even comparing the maximum possible 1995 bridge against
-the minimum possible 2026 bridge, Ölandsbron strictly gained at least 8 617
+the minimum possible 2026 bridge, Ölandsbron strictly gained at least 13 516
 structural/equipment fasteners (>= M10) during the 2003–2019 renovations. -/
 theorem bridge_gained_bolts_1995_to_2026 (m95 : BridgeModel1995) (m26 : BridgeModel) :
-    m95.totalBolts + 8617 ≤ m26.totalBolts := by
+    m95.totalBolts + 13516 ≤ m26.totalBolts := by
   have ⟨_, h95hi⟩ := m95.total_bolts_1995_bounds
   have ⟨h26lo, _⟩ := m26.total_bolts_bounds
   omega
@@ -385,11 +404,11 @@ theorem bridge_gained_bolts_1995_to_2026 (m95 : BridgeModel1995) (m26 : BridgeMo
 def baseModel1995 : BridgeModel1995 where
   posts := 6916
   splices := 1225
-  boltsPerPole := 10
+  boltsPerPole := 8
   boltsPerBearing := 10
   boltsPerJoint := 60
-  drainageBolts := 2800
-  miscBolts := 1100
+  drainageBolts := 2592
+  miscBolts := 900
   h_posts_lo := by decide
   h_posts_hi := by decide
   h_splices_lo := by decide
@@ -405,9 +424,9 @@ def baseModel1995 : BridgeModel1995 where
   h_misc_lo := by decide
   h_misc_hi := by decide
 
-theorem baseModel1995_exact_total : baseModel1995.totalBolts = 63350 := by decide
+theorem baseModel1995_exact_total : baseModel1995.totalBolts = 62246 := by decide
 
 theorem base_bolts_added_since_1995 :
-    baseModel.totalBolts - baseModel1995.totalBolts = 20514 := by decide
+    baseModel.totalBolts - baseModel1995.totalBolts = 25054 := by decide
 
 end OlandsbronBolts

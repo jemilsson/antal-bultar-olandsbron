@@ -73,15 +73,16 @@ def build_model() -> list[LineItem]:
         "Cast-in; high allows 2.5 km 2003-05 edge beams",
     )
 
-    # B. Lighting: 348 poles (35.0 m c/c, 4-bolt flange confirmed in 1972 archive) + arm/fixture/hatch
+    # B. Lighting: 348 one-piece L-bent poles (35.0 m c/c, 4-bolt flange proved in 1972 archive,
+    #    zero bolted arm bracket proved in 2015/2020/2021 photos) + spigot clamp & hatch
     poles = 348
     b = LineItem(
         "B",
-        "Lighting (348 poles, 35 m c/c)",
+        "Lighting (348 one-piece poles, 35 m c/c)",
+        round100(poles * 7),
         round100(poles * 8),
         round100(poles * 10),
-        round100(poles * 12),
-        "4 flange bolts + 4-8 arm/fixture/hatch screws",
+        "4 flange bolts + 3-6 spigot clamp & hatch screws (no arm bracket)",
     )
 
     # C. Bearings: 310 exact (260 movable + 50 fixed, Vägverket 2004) to 340 (RISE 2025/26)
@@ -104,46 +105,50 @@ def build_model() -> list[LineItem]:
         "All 19 replaced 2003-2005",
     )
 
-    # E1. Stainless drainage downspouts & clamps at piers
+    # E1. Stainless drainage downspouts & clamps: 154 piers x 2 + ~34 joint pairs = ~342 assemblies
+    #     (incl. 7 high-bridge Y-downspouts added 2016-2019, proved by May 2015 vs Feb 2020 photos);
+    #     22 MP ob05_drain_clamps.jpg counts 2 hopper + 2 horizontal clamp + 4 vertical clamps = 8 bolts (6-9)
     e1 = LineItem(
         "E1",
-        "Drainage (stainless downspouts)",
-        2100,
-        2800,
-        3600,
-        "Twin downspouts + clamps at piers across 155 spans",
+        "Drainage (stainless downspouts, 8/unit)",
+        round100(330 * 6),
+        round100(342 * 8),
+        round100(360 * 9),
+        "330-360 assemblies x 6-9 bolts (22 MP clamp count + 2020 high-bridge Y-pipes)",
     )
 
-    # E2a. Under-deck cable trays: diva2:373297 p. 5 proves 2003-05 2 500 m has NO CP until ~2035!
-    #      Total CP edge beams = 7 800 m (2009-11) + 1 800 m (2016-19) = 9 600 m exact.
-    #      Low = 7 800 m (if high-bridge CP routes inside box girder); Base = 9 600 m; High = 10 000 m (incl. drops).
+    # E2a. Under-deck cable trays: May 2015 (ob_2674, pre-high-bridge CP) & Feb 2020 (ob_04, post-CP)
+    #      + May 2021 north side (ob_06) prove exterior trays run continuously across the high bridge AND
+    #      non-CP spans to carry the bridge-wide CP databus/power backbone (9.6-12.1 km; base 12.0 km).
     e2a = LineItem(
         "E2a",
-        "Under-deck cable trays (7.8-10.0 km)",
-        round100((7800 / 3.5) * 4.0 + (7800 / 6.0) * 4),
-        round100((9600 / 3.5) * 4.0 + (9600 / 6.0) * 4),
-        round100((10000 / 3.5) * 4.0 + (10000 / 6.0) * 4),
-        "4-bolt brackets every 3.5 m + 6 m splices; no CP on 2003-05 2.5 km",
+        "Under-deck cable trays (9.6-12.1 km)",
+        round100((9600 / (2 * POST_SPACING_M)) * 4.0 + (9600 / 6.0) * 4),
+        round100((12000 / (2 * POST_SPACING_M)) * 4.0 + (12000 / 6.0) * 4),
+        22000,
+        "4-bolt brackets every 3.512 m (2 posts) + 6 m splices; continuous both sides",
     )
 
-    # E2b. Cathode threaded rods (Ahlsell HGS A4 + M6M A4 nuts, every ~3.5 m along CP edge beams)
+    # E2b. Cathode threaded rods (Ahlsell HGS A4 + M6M A4 nuts): ONLY on 9 600 m CP edge beams
+    #      (diva2:373297 p. 5 proves 2003-05 2 500 m has NO CP until ~2035)
     e2b = LineItem(
         "E2b",
-        "Cathode threaded rods (HGS A4)",
-        round100(7800 / 3.5),
+        "Cathode threaded rods (HGS A4, 9.6 km)",
+        round100(9400 / 3.7),
         round100(9600 / 3.5),
         round100(9600 / 3.0),
-        "Welded to rebar; visible in 22 MP ob_05 & Layher Span 49",
+        "Welded to rebar on 7.8+1.8 km CP edge beams; visible in 22 MP ob_05",
     )
 
-    # E3. Signs, VMS, cameras, weather sensors, 6 rectifier cabinets, 910 m box-girder interior
+    # E3. Exact 6 VMS + 4 fixed 90 signs (diva2:1363814 Fig. 1), 6 CP rectifier cabinets (diva2:373297),
+    #     weather mast (ob_2674), cameras/radar, and 910 m box-girder interior (klm_boxgirder_2)
     e3 = LineItem(
         "E3",
-        "Signs, sensors, cabinets & box interior",
-        800,
-        1500,
-        2500,
-        "Includes 6 CP rectifier cabinets & high-bridge interior",
+        "Signs (6 VMS), cabinets & box interior",
+        900,
+        1400,
+        1900,
+        "6 VMS + 4 fixed signs + 6 rectifiers + sensors + 910 m box interior",
     )
 
     return [a1, a2, a3, b, c, d, e1, e2a, e2b, e3]
@@ -188,11 +193,11 @@ def build_model_1995() -> list[LineItem]:
     poles = 348
     b = LineItem(
         "B",
-        "Lighting (348 poles, 35 m c/c)",
+        "Lighting (348 one-piece poles, 35 m c/c)",
+        round100(poles * 7),
         round100(poles * 8),
         round100(poles * 10),
-        round100(poles * 12),
-        "Original 1972 4-bolt flanges + arm/fixture/hatch",
+        "Original 1972 4-bolt flanges + spigot clamp & hatch (no arm bracket)",
     )
     c = LineItem(
         "C",
@@ -212,11 +217,11 @@ def build_model_1995() -> list[LineItem]:
     )
     e1 = LineItem(
         "E1",
-        "Drainage (downspouts & clamps)",
-        2100,
-        2800,
-        3600,
-        "Original downspouts + clamps across 155 spans",
+        "Drainage (low-bridge downspouts, 8/unit)",
+        round100(310 * 6),
+        round100(324 * 8),
+        round100(340 * 9),
+        "310-340 assemblies x 6-9 bolts (pre-2016-19 high-bridge Y-downspouts)",
     )
     e2a = LineItem(
         "E2a",
@@ -237,9 +242,9 @@ def build_model_1995() -> list[LineItem]:
     e3 = LineItem(
         "E3",
         "Static signs & 910 m box interior",
-        500,
-        1100,
-        1800,
+        600,
+        900,
+        1300,
         "No VMS (2008) or CP rectifier cabinets (2009)",
     )
 
@@ -274,11 +279,11 @@ def run_tests() -> None:
     tot_low = sum(i.low for i in items_2026)
     tot_base = sum(i.base for i in items_2026)
     tot_high = sum(i.high for i in items_2026)
-    assert 74_000 <= tot_low <= 78_000, f"Unexpected 2026 low total: {tot_low}"
-    assert 82_000 <= tot_base <= 86_000, f"Unexpected 2026 base total: {tot_base}"
-    assert 93_000 <= tot_high <= 98_000, f"Unexpected 2026 high total: {tot_high}"
+    assert 78_000 <= tot_low <= 81_000, f"Unexpected 2026 low total: {tot_low}"
+    assert 86_000 <= tot_base <= 89_000, f"Unexpected 2026 base total: {tot_base}"
+    assert 96_000 <= tot_high <= 99_000, f"Unexpected 2026 high total: {tot_high}"
     railing_base = sum(i.base for i in items_2026 if i.code.startswith("A"))
-    assert 0.55 < railing_base / tot_base < 0.70, "2026 railing share out of expected range"
+    assert 0.55 < railing_base / tot_base < 0.65, "2026 railing share out of expected range"
 
     items_1995 = build_model_1995()
     for it in items_1995:
@@ -286,13 +291,13 @@ def run_tests() -> None:
     low95 = sum(i.low for i in items_1995)
     base95 = sum(i.base for i in items_1995)
     high95 = sum(i.high for i in items_1995)
-    assert low95 == 59_500, f"Unexpected 1995 low total: {low95}"
-    assert base95 == 63_400, f"Unexpected 1995 base total: {base95}"
-    assert high95 == 67_500, f"Unexpected 1995 high total: {high95}"
+    assert low95 == 59_000, f"Unexpected 1995 low total: {low95}"
+    assert base95 == 62_300, f"Unexpected 1995 base total: {base95}"
+    assert high95 == 65_800, f"Unexpected 1995 high total: {high95}"
     railing_base95 = sum(i.base for i in items_1995 if i.code.startswith("A"))
-    assert 0.80 < railing_base95 / base95 < 0.85, "1995 railing share out of expected range"
-    assert high95 < tot_low, "2026 minimum must strictly exceed 1995 maximum"
-    assert base95 * 115 < 7_428_954, "NileCity 1995 claim must be >115x base"
+    assert 0.80 < railing_base95 / base95 < 0.86, "1995 railing share out of expected range"
+    assert high95 + 13_000 < tot_low, "2026 minimum must strictly exceed 1995 maximum by >13k"
+    assert base95 * 118 < 7_428_954, "NileCity 1995 claim must be >118x base"
     print("All model assertions passed (2026 + 1995 NileCity era).")
 
 

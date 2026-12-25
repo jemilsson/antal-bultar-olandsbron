@@ -18,6 +18,7 @@
           cat >> OlandsbronBolts.lean <<'EOF'
           #print axioms OlandsbronBolts.BridgeModel.total_bolts_bounds
           #print axioms OlandsbronBolts.BridgeModel.total_bolts_if_all_cast_in
+          #print axioms OlandsbronBolts.BridgeModel.total_bolts_if_cast_in_and_full_tray
           #print axioms OlandsbronBolts.BridgeModel.nilecity_refuted
           #print axioms OlandsbronBolts.BridgeModel.blog_20k_refuted
           #print axioms OlandsbronBolts.BridgeModel.railings_strict_majority
