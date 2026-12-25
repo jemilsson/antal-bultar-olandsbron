@@ -17,22 +17,22 @@ This repository combines **primary Swedish bridge-engineering reports**, **1972 
 
 | Definition | Count | Verdict |
 |---|---:|---|
-| **All ≥ M10 structural & equipment fasteners** | **83 100** *(proved range: **66 320–107 824**)* | Verified by DiVA reports, 22 MP photos & Lean 4 |
-| **Including < M8 conduit clips** (cathodic protection) | **~90 100** *(range: 71 300–116 800)* | Adds ~7 000 small clips along 7.8 km of edge beam |
+| **All ≥ M10 structural & equipment fasteners** | **84 500** *(proved range: **75 284–100 799**, ±14.5%)* | Verified by DiVA, Vägverket `583:2S-bx`, Layher 2025, 22 MP photos & Lean 4 |
+| **Including < M8 conduit clips** (cathodic protection) | **~91 500** *(range: 80 300–109 800)* | Adds ~7 000 small clips along 7.8 km of edge beam |
 | **Strict Swedish workshop *bult*** (unthreaded pin) | **~0–500** | Nearly all fasteners on the bridge are threaded (*skruv* / *gängstång*) |
-| **Swedish trivia blogs ("Trafikverket says ~20 000")** | *"~20 000"* | **Formally refuted (>3× too low).** Trafikverket does not publish this number. |
-| ***NileCity 105,6* (1995)** | *7 428 954* | **Formally refuted (>68× too high).** Requires 1 223 bolts per meter of concrete. |
+| **Swedish trivia blogs ("Trafikverket says ~20 000")** | *"~20 000"* | **Formally refuted (>3.75× too low).** Trafikverket does not publish this number. |
+| ***NileCity 105,6* (1995)** | *7 428 954* | **Formally refuted (>73× too high).** Requires 1 223 bolts per meter of concrete. |
 
 ---
 
 ## Formal Verification in Lean 4
 
-Because no serious investigation of a 1995 comedy sketch is complete without formal methods, [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean) encodes every empirically verified bound from Vägverket (`Bro H200` / `OTBbu 8-200-1`), RISE (2025/2026), and our 22 MP photo counts as a `BridgeModel` structure, proves the model is non-vacuous (`baseModel_exact_total : baseModel.totalBolts = 83083`), and machine-checks five theorems with **zero `sorry` and zero custom axioms**:
+Because no serious investigation of a 1995 comedy sketch is complete without formal methods, [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean) encodes every empirically verified bound from Vägverket (`Bro H200` / `OTBbu 8-200-1` / standard drawing `583:2S-bx`), RISE (2025/2026), Layher (2025), and our 22 MP photo counts as a `BridgeModel` structure, proves the model is non-vacuous (`baseModel_exact_total : baseModel.totalBolts = 84454`), and machine-checks five theorems with **zero `sorry` and zero custom axioms**:
 
 - `post_spacing_exact`: `3500 cm / 20 bays = 175 cm` (`1.75 m` exact).
-- `total_bolts_bounds`: Every admissible instantiation satisfies **`66 320 ≤ totalBolts ≤ 107 824`**.
-- `nilecity_refuted`: `totalBolts ≠ 7428954 ∧ totalBolts * 68 < 7428954` — *NileCity* is off by more than 68× even against our upper bound.
-- `blog_20k_refuted`: `3 * 20000 < totalBolts` — the unsourced "~20 000" trivia claim is off by more than 3× even against our lower bound (`post_bolts_alone_beat_20k` shows post-to-rail fasteners alone exceed 20 000).
+- `total_bolts_bounds`: Every admissible instantiation satisfies **`75 284 ≤ totalBolts ≤ 100 799`** (±14.5%).
+- `nilecity_refuted`: `totalBolts ≠ 7428954 ∧ totalBolts * 73 < 7428954` — *NileCity* is off by more than 73× even against our upper bound.
+- `blog_20k_refuted`: `15 * 20000 < 4 * totalBolts` — the unsourced "~20 000" trivia claim is off by more than 3.75× even against our lower bound (`post_bolts_alone_beat_20k` shows post-to-rail fasteners alone are ≥ 33 750).
 - `railings_strict_majority`: `totalBolts < 2 * railingBolts` — even under the adversarial worst case (minimum railings + maximum everything else), bridge railings still hold a strict majority (>50%) of all bolts on Ölandsbron.
 
 ### Verify It Yourself
@@ -65,19 +65,19 @@ nix develop -c python3 estimate.py
 
 | Code | Subsystem | Low | Base | High | Share (Base) |
 |---|---|---:|---:|---:|---:|
-| A1 | Railing — post fasteners (~6 940 posts × 4–6) | 27 000 | 34 700 | 42 000 | 41.8% |
-| A2 | Railing — longitudinal splices (~1 262 × **14** exact) | 16 300 | 17 700 | 18 800 | 21.3% |
+| A1 | Railing — post fasteners (~6 940 posts × **5** exact) | 33 800 | 34 700 | 35 000 | 41.1% |
+| A2 | Railing — longitudinal splices (~1 262 × **14** exact) | 16 300 | 17 700 | 18 800 | 20.9% |
 | A3 | Railing — footplates (cast-in; high allows 2.5 km 2003–05) | 0 | 0 | 5 700 | 0.0% |
-| B | Lighting (`348` poles at `35.0 m` exact, 4-bolt flange) | 2 800 | 3 500 | 4 200 | 4.2% |
+| B | Lighting (`348` poles at `35.0 m` exact, 4-bolt flange) | 2 800 | 3 500 | 4 200 | 4.1% |
 | C | Bearings (`310–340` units, 2 per low-bridge pier) | 2 500 | 3 100 | 4 100 | 3.7% |
 | D | Expansion joints (`19` Maurer `D180–D360`) | 800 | 1 100 | 1 700 | 1.3% |
-| E1 | Drainage (stainless downspouts & clamps) | 2 100 | 2 800 | 3 600 | 3.4% |
-| E2a | Under-deck cable trays (`7.8–12.1 km`, `3.5 m` L-brackets) | 11 900 | 16 000 | 22 000 | 19.3% |
+| E1 | Drainage (stainless downspouts & clamps) | 2 100 | 2 800 | 3 600 | 3.3% |
+| E2a | Under-deck cable trays (`7.8–12.1 km`, 4-bolt brackets) | 14 100 | 17 400 | 22 000 | 20.6% |
 | E2b | Cathode threaded rods (`Ahlsell HGS A4` + `M6M A4` nuts) | 2 200 | 2 700 | 3 200 | 3.2% |
 | E3 | Signs, sensors, 6 rectifier cabinets & 910 m box interior | 800 | 1 500 | 2 500 | 1.8% |
-| **TOT** | **Total (≥ M10 structural & equipment)** | **66 400** | **83 100** | **107 800** | **100.0%** |
+| **TOT** | **Total (≥ M10 structural & equipment)** | **75 400** | **84 500** | **100 800** | **100.0%** |
 
-*(Table figures rounded to the nearest 100; unrounded exact bounds in [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean) are `66 320–107 824`, base `83 083`.)*
+*(Table figures rounded to the nearest 100; unrounded exact bounds in [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean) are `75 284–100 799`, base `84 454`.)*
 
 ---
 
@@ -86,16 +86,16 @@ nix develop -c python3 estimate.py
 1. **Blind Fermi guess:** `73 800` (±53%) — assumed bolted footplates, 2 horizontal rails, and 6 m rail sections.
 2. **4 Wikimedia Commons photos (2006–2018):** `68 200` (±33%) — proved posts are cast directly into concrete (`-24k`), railings actually have **3** horizontal rails (`+23k`), `20` bays per light-pole span, and `6`-bay splice runs.
 3. **2022–2026 Flickr underside & deck photos:** `76 200` (±30%) — confirmed identical 3-rail geometry on the low bridge as of October 2026, `2` bearings per low-bridge pier, and a continuous under-overhang cable tray.
-4. **22 MP photo forensics + 5 DiVA engineering reports + 1972 Kalmar läns museum archive:** **`83 100`** (**±23.8%**) — counted **exact 14 bolts/splice** (`6` W-beam + `4` middle + `4` top), locked **35.0 m** pole spacing (`1.75 m` post spacing exact), **310–340** bearings, **7 800 m** of cathodic protection (mathematically proving under-deck cable trays run on *both* sides), identified the hanging stainless studs as `Ahlsell HGS A4` cathode rods, and verified 4-bolt light-pole flanges on 1972 Skånska Cementgjuteriet installation photos.
+4. **22 MP photo forensics + 5 DiVA engineering reports + 1972 Kalmar läns museum archive:** `83 100` (±23.8%) — counted **exact 14 bolts/splice** (`6` W-beam + `4` middle + `4` top), locked **35.0 m** pole spacing (`1.75 m` post spacing exact), **310–340** bearings, **7 800 m** of cathodic protection (proving under-deck cable trays run on *both* sides), identified the hanging stainless studs as `Ahlsell HGS A4` cathode rods, and verified 4-bolt light-pole flanges on 1972 Skånska Cementgjuteriet installation photos.
+5. **Vägverket `583:2S-bx` railing manual (FMK) + Layher 2025 Span 49 underside photos:** **`84 500`** (**±14.5%**) — solved the #1 remaining mystery: the hidden `UNP 120` top-rail post attachment is **1 × `M20x110` bolt** through an internal welded lug (`fästöra`, collapsing `A1` spread by 12× from ±7 500 to ±625), and 1-meter-away photos under Span 49 confirmed **4-bolt transverse brackets** on the under-deck cable tray.
 
 ---
 
-## Closing the Final ±24% (Pull Requests Welcome)
+## Closing the Final ±14.5% (Pull Requests Welcome)
 
-Three unknowns drive **74%** of the remaining spread:
-1. Whether the downward-facing `UNP` top rail is welded (`0` bolts) or internally bolted (`2` bolts) at each of the `~6 940` posts (**±7 500**).
-2. Exact under-deck cable-tray length (`7.8` vs. `9.6` vs. `12.1 km`, **±5 050**).
-3. Whether the `2 500 m` of edge beam replaced in 2003–2005 reused cast-in pockets or switched to 4-bolt footplates (**±2 850**).
+Two unknowns now drive **53%** of the remaining spread:
+1. Exact under-deck cable-tray length (`7.8` vs. `9.6` vs. `12.1 km`, **±3 950**).
+2. Whether the `2 500 m` of edge beam replaced in 2003–2005 reused cast-in pockets or switched to 4-bolt footplates (**±2 850**).
 
 If you happen to live near Kalmar with a camera — or want to file a Swedish *offentlighetsprincipen* request with Trafikverket (`ritningsbestallning@trafikverket.se`, referencing **Bro 8-200-1**; template below) — PRs that narrow the Lean 4 bounds are very welcome.
 

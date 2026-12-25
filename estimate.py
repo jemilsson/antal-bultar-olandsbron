@@ -2,9 +2,9 @@
 """Reproducible bolt/fastener count model for Ölandsbron (Bro 8-200-1).
 
 All baseline constants come from Vägverket Bro H200 / OTBbu 8-200-1 (via
-diva2:373297), RISE 2025/2026 (diva2:2051441), and direct pixel counts on
-22 MP photography (Ölandsbron 05.jpg, Sicht von der Ölandbrücke.JPG,
-Ölandsbron underifrån.jpg, Flickr 2022-2026, Kalmar läns museum 1972).
+diva2:373297), RISE 2025/2026 (diva2:2051441), Vägverket standard bridge-railing
+drawings 583:2S-bx / 583:2S-bä (FMK Manual-FMK-WB-12-FP-P-18-2015.pdf), Layher
+2025 Span 49 underside photos, and direct pixel counts on 22 MP photography.
 """
 
 from __future__ import annotations
@@ -16,11 +16,11 @@ from dataclasses import dataclass
 BRIDGE_LENGTH_M = 6072.0
 RAILING_LENGTH_M = 2.0 * BRIDGE_LENGTH_M  # 12 144 m (two outer edges, no median)
 LIGHT_POLE_SPACING_M = 35.0               # Vägverket exact (diva2:373297 p. 4)
-LIGHT_POLES_ON_BRIDGE = round(RAILING_LENGTH_M / LIGHT_POLE_SPACING_M)  # 347 -> 348
 RAILING_BAYS_PER_POLE = 20                # Measured on high (2013) & low (2026) bridge
 POST_SPACING_M = LIGHT_POLE_SPACING_M / RAILING_BAYS_PER_POLE  # 1.75 m exact
+BOLTS_PER_POST_EXACT = 5                  # 2 W-beam + 2 middle + 1 M20x110 inside UNP top rail (583:2S-bx)
+SPLICE_BOLTS_EXACT = 14                   # 6 W-beam + 4 middle + 4 top (22 MP ob_05 & 583:2S-bä)
 EXPANSION_JOINTS = 19                     # Maurer D180-D360 (exact)
-SPLICE_BOLTS_EXACT = 14                   # 6 W-beam + 4 middle + 4 top (22 MP ob_05)
 
 
 @dataclass(frozen=True)
@@ -41,20 +41,20 @@ def build_model() -> list[LineItem]:
     posts_low, posts_base, posts_high = 6750, round(RAILING_LENGTH_M / POST_SPACING_M), 7000
     assert posts_base == 6939  # 12 144 / 1.75 = 6 939.4 -> ~6 940
 
-    # A1. Railing post fasteners: 2 W-beam + 2 middle + (0 / 1 / 2) top rail
+    # A1. Railing post fasteners: 2 W-beam + 2 middle + 1 M20x110 inside UNP top rail (583:2S-bx) = 5 exact
     a1 = LineItem(
         "A1",
-        "Railing — post fasteners",
-        round100(posts_low * 4),
-        round100(posts_base * 5),
-        round100(posts_high * 6),
-        "~6 940 posts x 4/5/6 (top rail 0-2 bolts)",
+        "Railing — post fasteners (5/post exact)",
+        round100(posts_low * BOLTS_PER_POST_EXACT),
+        round100(posts_base * BOLTS_PER_POST_EXACT),
+        round100(posts_high * BOLTS_PER_POST_EXACT),
+        "~6 940 posts x 5 exact (2 W + 2 mid + 1 M20x110 in UNP)",
     )
 
     # A2. Railing splices: 14 bolts exact per splice; 5.2-5.8 bays avg (10.8 m main + 7.2 m closure)
     a2 = LineItem(
         "A2",
-        "Railing — splices (14/splice)",
+        "Railing — splices (14/splice exact)",
         round100((posts_low / 5.8) * SPLICE_BOLTS_EXACT),
         round100((posts_base / 5.5) * SPLICE_BOLTS_EXACT),
         round100((posts_high / 5.2) * SPLICE_BOLTS_EXACT),
@@ -112,14 +112,15 @@ def build_model() -> list[LineItem]:
         "Twin downspouts + clamps at piers across 155 spans",
     )
 
-    # E2a. Under-deck cable trays: 7.8 km CP proven (>1 side) up to 9.6-12.1 km; brackets every 3.5 m
+    # E2a. Under-deck cable trays: 4 bolts/bracket confirmed on Layher 2025 Span 49 close-up
+    #      every 3.5 m + 4 bolts per 6 m tray splice, across 7.8 / 9.6 / 12.144 km
     e2a = LineItem(
         "E2a",
         "Under-deck cable trays (7.8-12.1 km)",
-        round100((7800 / 3.5) * 3.0 + (7800 / 6.0) * 4),
-        round100((9600 / 3.5) * 3.5 + (9600 / 6.0) * 4),
+        round100((7800 / 3.5) * 4.0 + (7800 / 6.0) * 4),
+        round100((9600 / 3.5) * 4.0 + (9600 / 6.0) * 4),
         round100((RAILING_LENGTH_M / 3.5) * 4.0 + (RAILING_LENGTH_M / 6.0) * 4),
-        "L-brackets every 3.5 m + 6 m tray splices",
+        "4-bolt transverse brackets every 3.5 m + 6 m splices",
     )
 
     # E2b. Cathode threaded rods (Ahlsell HGS A4 + M6M A4 nuts, every ~3.5 m along CP edge beams)
@@ -129,7 +130,7 @@ def build_model() -> list[LineItem]:
         round100(7800 / 3.5),
         round100(9600 / 3.5),
         round100(9600 / 3.0),
-        "Welded to rebar; visible in 22 MP ob_05",
+        "Welded to rebar; visible in 22 MP ob_05 & Layher Span 49",
     )
 
     # E3. Signs, VMS, cameras, weather sensors, 6 rectifier cabinets, 910 m box-girder interior
@@ -152,9 +153,9 @@ def run_tests() -> None:
     tot_low = sum(i.low for i in items)
     tot_base = sum(i.base for i in items)
     tot_high = sum(i.high for i in items)
-    assert 60_000 <= tot_low <= 70_000, f"Unexpected low total: {tot_low}"
-    assert 80_000 <= tot_base <= 86_000, f"Unexpected base total: {tot_base}"
-    assert 100_000 <= tot_high <= 112_000, f"Unexpected high total: {tot_high}"
+    assert 73_000 <= tot_low <= 77_000, f"Unexpected low total: {tot_low}"
+    assert 82_000 <= tot_base <= 87_000, f"Unexpected base total: {tot_base}"
+    assert 98_000 <= tot_high <= 103_000, f"Unexpected high total: {tot_high}"
     railing_base = sum(i.base for i in items if i.code.startswith("A"))
     assert 0.55 < railing_base / tot_base < 0.70, "Railing share out of expected range"
     print("All model assertions passed.")
