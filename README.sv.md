@@ -24,7 +24,7 @@ Låt $B(t) \in \mathbb{N}$ beteckna det totala antalet permanenta mekaniska fäs
 2. **Förmodande II (*20 000-folkloren*, ca 2000-talet–2022):** Cirkulerar brett på svenska triviasajter, forum och 50-årsartiklar (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), omväxlande tillskrivet *Vägverket* eller *Trafikverket* utan primärkälla:
    $$B(t) \approx 20\,000$$
 
-*(Anmärkning om verkstadsterminologi: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsterminologi — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. I denna studie räknar vi samtliga gängade konstruktions- och utrustningsfästelement $\ge \text{M8}$ och redovisar strikta ogängade bultar separat.)*
+*(Anmärkning om verkstadsterminologi och hermeneutik: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsnorm (SIS) — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. Även om invändningen är formellt korrekt i verkstadsterminologi framstår det som filologiskt orimligt att Rude Boy Stig från Glömminge avsåg ogängade sprintbultar; i vardagssvenska kallas sexkantsskruv $\ge \text{M8}$ regelmässigt för **bultar**. Vi räknar därför samtliga konstruktions- och utrustningsfästelement $\ge \text{M8}$ och redovisar strikta ogängade bultar separat.)*
 
 ---
 

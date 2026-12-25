@@ -24,7 +24,7 @@ Let $B(t) \in \mathbb{N}$ denote the total count of permanent mechanical fastene
 2. **Conjecture II (*The Folklore 20k Conjecture*, c. 2000s–2022):** Widely circulated across Swedish trivia blogs and 50th-anniversary listicles (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), variably attributed without citation to *Vägverket* or *Trafikverket*:
    $$B(t) \approx 20\,000$$
 
-*(Remark on official terminology: When asked around Ölandsbron's 50th anniversary in 2022, Trafikverket press officer Felicia Danielsson sidestepped the counting problem via strict Swedish mechanical taxonomy — noting that the bridge contains zero unthreaded **bultar**, because its fasteners are threaded **skruvar**. In this paper we count all threaded structural/equipment fasteners $\ge \text{M8}$ and report the strict unthreaded pin count separately.)*
+*(Remark on official terminology & hermeneutics: When asked around Ölandsbron's 50th anniversary in 2022, Trafikverket press officer Felicia Danielsson sidestepped the counting problem via strict Swedish mechanical taxonomy (SIS) — noting that the bridge contains zero unthreaded **bultar**, because its fasteners are threaded **skruvar**. While technically valid in workshop standards, it is philologically implausible that Rude Boy Stig of Glömminge meant unthreaded clevis pins; in everyday Swedish, wrench-turned hex fasteners $\ge \text{M8}$ are universally called **bultar**. We therefore count all structural and equipment fasteners $\ge \text{M8}$ and report the strict unthreaded pin count separately.)*
 
 ---
 
