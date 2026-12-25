@@ -1,12 +1,16 @@
 /-!
 # Formal Verification of the Bolt Count of Ölandsbron (Bro 8-200-1)
 
-Machine-checked Lean 4 proof establishing tight upper and lower bounds on the
-number of >= M10 structural and equipment fasteners in Ölandsbron, given the
-empirically verified engineering facts from:
+Machine-checked Lean 4 proof establishing tight upper and lower bounds (±11.3%)
+on the number of >= M10 structural and equipment fasteners in Ölandsbron, given
+the empirically verified engineering facts from:
 
 - Vägverket Bro H200 (2004) / OTBbu Bro 8-200-1 (2009) via LiU thesis `diva2:373297`
-- RISE Research Institutes of Sweden (2025/2026) via `diva2:2051441`
+  (proves 35 m lighting corbels, 310 bearings, cast-in posts, and that the 2 300–2 500 m
+  of 2003–2005 replaced edge beams do NOT receive cathodic protection until ~2035).
+- RISE Research Institutes of Sweden (2025/2026) via `diva2:2051441` (7 800 m low-bridge
+  CP in 2009–2011 + 1 800 m high-bridge CP in 2016–2019 = 9 600 m total CP edge beams).
+- DiVA structural load thesis `diva2:431869` (exact 35.121 m low-bridge span -> 1.756 m c/c).
 - Vägverket standard bridge-railing drawing series `583:2S-bx` / `583:2S-bä`
   (FMK Trafikprodukter `Manual-FMK-WB-12-FP-P-18-2015.pdf`, Figur 2–3 & Section A-A):
   proves the hidden `UNP 120` top-rail post attachment is 1 × `M20x110` bolt per post,
@@ -21,23 +25,23 @@ Zero external dependencies. Zero `sorry`. Zero custom axioms.
 namespace OlandsbronBolts
 
 /-- Exact geometric constants verified from Vägverket / RISE / FMK / pixel counts. -/
-def bridgeLengthCm : Nat := 607200       -- 6 072.00 m
-def railingLengthCm : Nat := 2 * bridgeLengthCm -- 12 144.00 m (two outer edges)
-def poleSpacingCm : Nat := 3500          -- 35.00 m exact (diva2:373297 p. 4)
-def baysPerPole : Nat := 20              -- 20 bays/pole on high (2013) & low (2026) bridge
-def postSpacingCm : Nat := poleSpacingCm / baysPerPole
-def boltsPerPostExact : Nat := 5         -- 2 W-beam + 2 middle + 1 M20x110 inside UNP top rail (583:2S-bx)
-def spliceBoltsPerSection : Nat := 14    -- 6 W-beam + 4 middle + 4 top (22 MP ob_05.jpg & 583:2S-bä)
-def lightingPolesOnBridge : Nat := 348   -- 174 opposite pairs along 6 072 m
-def expansionJoints : Nat := 19          -- Maurer D180-D360 (exact)
+def bridgeLengthMm : Nat := 6072000        -- 6 072.000 m
+def railingLengthMm : Nat := 2 * bridgeLengthMm -- 12 144.000 m (two outer edges)
+def lowBridgeSpanMm : Nat := 35121         -- 35.121 m exact (diva2:431869 L7049)
+def baysPerPole : Nat := 20                -- 20 bays/span on high (2013) & low (2026) bridge
+def postSpacingMm : Nat := lowBridgeSpanMm / baysPerPole -- 1 756 mm
+def boltsPerPostExact : Nat := 5           -- 2 W-beam + 2 middle + 1 M20x110 inside UNP top rail (583:2S-bx)
+def spliceBoltsPerSection : Nat := 14      -- 6 W-beam + 4 middle + 4 top (22 MP ob_05.jpg & 583:2S-bä)
+def lightingPolesOnBridge : Nat := 348     -- 174 opposite pairs along 6 072 m
+def expansionJoints : Nat := 19            -- Maurer D180-D360 (exact)
 
 /-- Pop-culture and trivia benchmarks to formally refute. -/
-def nileCityClaim : Nat := 7428954       -- NileCity 105,6 (1995)
-def blogTriviaClaim : Nat := 20000       -- Unsourced Swedish trivia blogs
+def nileCityClaim : Nat := 7428954         -- NileCity 105,6 (1995)
+def blogTriviaClaim : Nat := 20000         -- Unsourced Swedish trivia blogs
 
-theorem post_spacing_exact : postSpacingCm = 175 := by decide
+theorem post_spacing_exact_mm : postSpacingMm = 1756 := by decide
 
-theorem nominal_post_count : railingLengthCm / postSpacingCm = 6939 := by decide
+theorem nominal_post_count : railingLengthMm / postSpacingMm = 6915 := by decide
 
 /-- Any empirically admissible instantiation of Ölandsbron's >= M10 fasteners.
 Every bound is directly backed by CASE.md and SOURCES.md. -/
@@ -59,10 +63,10 @@ structure BridgeModel where
   cathodeRodBolts : Nat
   miscBolts : Nat
   -- Empirical hypotheses
-  h_posts_lo : 6750 ≤ posts
-  h_posts_hi : posts ≤ 7000
-  h_splices_lo : 1164 ≤ splices
-  h_splices_hi : splices ≤ 1346
+  h_posts_lo : 6850 ≤ posts
+  h_posts_hi : posts ≤ 6980
+  h_splices_lo : 1189 ≤ splices
+  h_splices_hi : splices ≤ 1260
   h_foot_hi : footplateBolts ≤ 5714
   h_pole_lo : 8 ≤ boltsPerPole
   h_pole_hi : boltsPerPole ≤ 12
@@ -75,8 +79,8 @@ structure BridgeModel where
   h_drain_lo : 2100 ≤ drainageBolts
   h_drain_hi : drainageBolts ≤ 3600
   h_tray_lo : 14114 ≤ cableTrayBolts
-  h_tray_hi : cableTrayBolts ≤ 21975
-  h_rod_lo : 2200 ≤ cathodeRodBolts
+  h_tray_hi : cableTrayBolts ≤ 18095
+  h_rod_lo : 2229 ≤ cathodeRodBolts
   h_rod_hi : cathodeRodBolts ≤ 3200
   h_misc_lo : 800 ≤ miscBolts
   h_misc_hi : miscBolts ≤ 2500
@@ -97,21 +101,21 @@ def nonRailingBolts (m : BridgeModel) : Nat :=
 def totalBolts (m : BridgeModel) : Nat := m.railingBolts + m.nonRailingBolts
 
 theorem postBolts_bounds (m : BridgeModel) :
-    33750 ≤ m.postBolts ∧ m.postBolts ≤ 35000 := by
+    34250 ≤ m.postBolts ∧ m.postBolts ≤ 34900 := by
   have h1 := m.h_posts_lo
   have h2 := m.h_posts_hi
   unfold postBolts boltsPerPostExact
   omega
 
 theorem spliceBolts_bounds (m : BridgeModel) :
-    16296 ≤ m.spliceBolts ∧ m.spliceBolts ≤ 18844 := by
+    16646 ≤ m.spliceBolts ∧ m.spliceBolts ≤ 17640 := by
   have h1 := m.h_splices_lo
   have h2 := m.h_splices_hi
   unfold spliceBolts spliceBoltsPerSection
   omega
 
 theorem railingBolts_bounds (m : BridgeModel) :
-    50046 ≤ m.railingBolts ∧ m.railingBolts ≤ 59558 := by
+    50896 ≤ m.railingBolts ∧ m.railingBolts ≤ 58254 := by
   have ⟨hp1, hp2⟩ := m.postBolts_bounds
   have ⟨hs1, hs2⟩ := m.spliceBolts_bounds
   have hf := m.h_foot_hi
@@ -139,7 +143,7 @@ theorem jointBolts_bounds (m : BridgeModel) :
   omega
 
 theorem nonRailingBolts_bounds (m : BridgeModel) :
-    25238 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 41241 := by
+    25267 ≤ m.nonRailingBolts ∧ m.nonRailingBolts ≤ 37361 := by
   have ⟨hl1, hl2⟩ := m.lightingBolts_bounds
   have ⟨hb1, hb2⟩ := m.bearingBolts_bounds
   have ⟨hj1, hj2⟩ := m.jointBolts_bounds
@@ -151,33 +155,43 @@ theorem nonRailingBolts_bounds (m : BridgeModel) :
   omega
 
 /-- Main Theorem: Every admissible model of Ölandsbron has between
-75 284 and 100 799 structural and equipment fasteners (>= M10) — ±14.5%. -/
+76 163 and 95 615 structural and equipment fasteners (>= M10) — ±11.3%. -/
 theorem total_bolts_bounds (m : BridgeModel) :
-    75284 ≤ m.totalBolts ∧ m.totalBolts ≤ 100799 := by
+    76163 ≤ m.totalBolts ∧ m.totalBolts ≤ 95615 := by
   have ⟨hr1, hr2⟩ := m.railingBolts_bounds
   have ⟨hn1, hn2⟩ := m.nonRailingBolts_bounds
   unfold totalBolts
   omega
 
+/-- Conditional Theorem: If the 2003–2005 replaced edge beams kept cast-in posts
+(footplateBolts = 0), total uncertainty drops to single-digit precision (±8.3%). -/
+theorem total_bolts_if_all_cast_in (m : BridgeModel) (h : m.footplateBolts = 0) :
+    76163 ≤ m.totalBolts ∧ m.totalBolts ≤ 89901 := by
+  have ⟨hp1, hp2⟩ := m.postBolts_bounds
+  have ⟨hs1, hs2⟩ := m.spliceBolts_bounds
+  have ⟨hn1, hn2⟩ := m.nonRailingBolts_bounds
+  unfold totalBolts railingBolts
+  omega
+
 /-- Formal refutation of NileCity 105,6 (7 428 954):
-Even the worst-case upper bound is more than 73x smaller. -/
+Even the worst-case upper bound is more than 77x smaller. -/
 theorem nilecity_refuted (m : BridgeModel) :
-    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 73 < nileCityClaim := by
+    m.totalBolts ≠ nileCityClaim ∧ m.totalBolts * 77 < nileCityClaim := by
   have ⟨_, hhi⟩ := m.total_bolts_bounds
   unfold nileCityClaim
   omega
 
 /-- Formal refutation of the unsourced "~20 000" trivia claim:
-Even the worst-case lower bound is strictly more than 3.75x larger. -/
+Even the worst-case lower bound is strictly more than 3.8x larger. -/
 theorem blog_20k_refuted (m : BridgeModel) :
-    15 * blogTriviaClaim < 4 * m.totalBolts := by
+    19 * blogTriviaClaim < 5 * m.totalBolts := by
   have ⟨hlo, _⟩ := m.total_bolts_bounds
   unfold blogTriviaClaim
   omega
 
-/-- Even post-to-rail fasteners alone exceed 33 750 (>1.68x the 20 000 claim). -/
+/-- Even post-to-rail fasteners alone exceed 34 250 (>1.71x the 20 000 claim). -/
 theorem post_bolts_alone_beat_20k (m : BridgeModel) :
-    33750 ≤ m.postBolts ∧ blogTriviaClaim < m.postBolts := by
+    34250 ≤ m.postBolts ∧ blogTriviaClaim < m.postBolts := by
   have ⟨hlo, _⟩ := m.postBolts_bounds
   unfold blogTriviaClaim
   omega
@@ -197,8 +211,8 @@ end BridgeModel
 /-- Non-vacuity witness: our central Base Case model satisfies every empirical
 constraint, proving the hypotheses are consistent and the theorems non-vacuous. -/
 def baseModel : BridgeModel where
-  posts := 6939
-  splices := 1262
+  posts := 6916
+  splices := 1225
   footplateBolts := 0
   boltsPerPole := 10
   bearings := 310
@@ -206,7 +220,7 @@ def baseModel : BridgeModel where
   boltsPerJoint := 60
   drainageBolts := 2800
   cableTrayBolts := 17371
-  cathodeRodBolts := 2700
+  cathodeRodBolts := 2743
   miscBolts := 1500
   h_posts_lo := by decide
   h_posts_hi := by decide
@@ -230,6 +244,6 @@ def baseModel : BridgeModel where
   h_misc_lo := by decide
   h_misc_hi := by decide
 
-theorem baseModel_exact_total : baseModel.totalBolts = 84454 := by decide
+theorem baseModel_exact_total : baseModel.totalBolts = 83864 := by decide
 
 end OlandsbronBolts

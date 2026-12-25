@@ -14,11 +14,11 @@ Depending on definition, there are four answers:
 
 | Definition | Count | Status |
 |---|---:|---|
-| **All ≥ M10 structural & equipment fasteners** (this case) | **84 500** *(range: 75 400–100 800)* | Document- & photo-verified (±14.5% around midpoint 88 100; exact Lean 4 bounds `75 284–100 799`) |
-| **Including < M8 conduit clips** (cathodic-protection tubing) | **~91 500** *(range: 80 400–109 800)* | Adds ~7 000 small clips/screws on 7.8 km of edge beam |
+| **All ≥ M10 structural & equipment fasteners** (this case) | **83 900** *(range: 76 100–95 600)* | Document- & photo-verified (±11.3% around midpoint 85 900; exact Lean 4 bounds `76 163–95 615`) |
+| **Including < M8 conduit clips** (cathodic-protection tubing) | **~90 900** *(range: 81 100–104 600)* | Adds ~7 000 small clips/screws on 7.8 km of edge beam |
 | **Strict Swedish workshop *bult*** (unthreaded pin/clevis) | **~0–500** | Nearly all bridge fasteners are threaded (*skruv* / *gängstång*) |
-| **Unsourced blog trivia ("Trafikverket ~20 000")** | *"~20 000"* | **Refuted** — not published on `trafikverket.se`; >3.75× too low |
-| ***NileCity 105,6* (1995 comedy sketch)** | *7 428 954* | Fiction (>73× too high; equals 1 223 bolts per meter of bridge) |
+| **Unsourced blog trivia ("Trafikverket ~20 000")** | *"~20 000"* | **Refuted** — not published on `trafikverket.se`; >3.8× too low |
+| ***NileCity 105,6* (1995 comedy sketch)** | *7 428 954* | Fiction (>77× too high; equals 1 223 bolts per meter of bridge) |
 
 ---
 
@@ -48,7 +48,8 @@ Depending on definition, there are four answers:
 | 2. +4 Commons photos | 2006–2018 photos | 68 200 | 48 300–92 700 | ±33% | Proved cast-in posts (`-24k`), 3 rails (`+23k`), `1.76 m` c/c, 6-bay splices |
 | 3. +2022–2026 Flickr | Underside & Oct 2026 deck | 76 200 | 53 000–99 500 | ±30% | Confirmed low-bridge `20` bays/span, `2` bearings/pier, under-deck cable tray |
 | 4. +22 MP + DiVA + 1972 archive | Drawings, BOMs, 22 MP crops | 83 100 | 66 400–107 800 | ±23.8% | Locked **14** bolts/splice, **35.0 m** poles → **1.75 m** c/c, **310–340** bearings, **7.8 km** CP proving both-side cable trays, `HGS A4` cathode studs, 4-bolt pole flanges |
-| 5. +FMK `583:2S-bx` + Layher 2025 | Standard railing CAD + Span 49 close-ups | **84 500** | **75 400–100 800** | **±14.5%** | Proved **1 × `M20x110`** hidden inside UNP top rail (`A1` spread ±7 500 → ±625) and **4-bolt** transverse cable-tray brackets under Span 49 |
+| 5. +FMK `583:2S-bx` + Layher 2025 | Standard railing CAD + Span 49 close-ups | 84 500 | 75 400–100 800 | ±14.5% | Proved **1 × `M20x110`** hidden inside UNP top rail (`A1` spread ±7 500 → ±625) and **4-bolt** transverse cable-tray brackets under Span 49 |
+| 6. +CP schedule & exact `35.121 m` span | Vägverket `diva2:373297` p. 5 + `diva2:431869` | **83 900** | **76 100–95 600** | **±11.3%** | Proved **no CP on 2003–05 2.5 km until ~2035** (capping trays at `9 600 m`, cutting `E2a` spread in half); locked `1.756 m` c/c and 18-segment splice math |
 
 ---
 
@@ -139,12 +140,12 @@ Every downstream count anchors on these verified baseline constants:
 - [ob05_pier_drain.jpg](evidence/ob05_pier_drain.jpg), [columnas_zoom.jpg](https://live.staticflickr.com/65535/51893043458_4493e7a5cb_b.jpg), and [fl_2023_trafik.jpg](https://live.staticflickr.com/65535/53259423182_a0fc480e02_b.jpg) show stainless steel collector downspouts suspended beneath the overhang at every pier and along the high bridge (confirmed by RISE [diva_2051441.pdf](https://www.diva-portal.org/smash/get/diva2:2051441/FULLTEXT01.pdf) p. 60: *"utbyte av stuprör och infästningar"* across all 155 spans in 2025–2029).
 - `~310–450` drain pipe assemblies × `6–8` bolts (grate fasteners + 3–4 pipe clamps bolted to concrete) → **2 100 / 2 800 / 3 600**.
 
-#### E2a. Under-Deck Cable Trays — **17 400** *(14 100–22 000)*
+#### E2a. Under-Deck Cable Trays — **17 400** *(14 100–18 100)*
 - **Visual proof of layout, spacing & 4-bolt brackets:** 22 MP [ob05_ultra_tray.jpg](evidence/ob05_ultra_tray.jpg) establishes bracket spacing at **every 2nd railing post = `3.5 m`** (`10` brackets per `35 m` span), and Layher's 2025 Span 49 underside close-up ([Olandsbron_HA-artikel4.webp](https://layher.se/app/uploads/2026/06/Olandsbron_HA-artikel4.webp)) shows each transverse steel bracket directly overhead with **2 concrete anchor bolts + 2 tray-rail clamp bolts = `4` bolts/bracket**, plus `4` splice bolts every `6 m` tray section.
-- **Documented proof of length (`7.8–12.1 km`, proving BOTH sides):** Because `7 800 m` of edge beam received impressed-current CP in 2009–2011 (`7 800 m > 6 072 m`), the CP cable tray **must run on both north and south sides** for at least `7 800 m`, likely `9 600 m` (adding the `1 800 m` high-bridge repair), and at most `12 144 m` (full length, both sides):
-  - Low (`7 800 m`): `(7 800 / 3.5) × 4 + (7 800 / 6) × 4 ≈ 14 100`
-  - Base (`9 600 m`): `(9 600 / 3.5) × 4 + (9 600 / 6) × 4 ≈ 17 400`
-  - High (`12 144 m`): `(12 144 / 3.5) × 4 + (12 144 / 6) × 4 ≈ 22 000`
+- **Documented proof of exact CP length (`7 800 + 1 800 = 9 600 m`):** Vägverket's maintenance strategy ([diva_373297.pdf](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) p. 5, L519) explicitly states that the `2 300–2 500 m` of edge beams replaced in 2002–2005 will **not** receive cathodic protection until ~30 years later (~2035). Thus the `12.1 km` upper bound is ruled out: CP runs only on the `7 800 m` low-bridge edge beams (2009–2011) plus the `1 800 m` high-bridge edge beams (2016–2019) = **`9 600 m` exact**.
+  - Low (`7 800 m`, if high-bridge CP routes inside the existing `910 m` box-girder cable ladder): `(7 800 / 3.5) × 4 + (7 800 / 6) × 4 ≈ 14 100`
+  - Base (`9 600 m`, exterior overhang trays on both low & high bridge): `(9 600 / 3.5) × 4 + (9 600 / 6) × 4 ≈ 17 400`
+  - High (`10 000 m`, `9 600 m` + crossovers/drops): `(10 000 / 3.5) × 4 + (10 000 / 6) × 4 ≈ 18 100`
 
 #### E2b. Cathode Threaded Rods (`Ahlsell HGS A4` + `M6M A4` nuts) — **2 700** *(2 200–3 200)*
 - **Exact hardware match:** The stainless threaded rods hanging straight down from the concrete overhang every `~3.5 m` in [ob05_ultra_posts.jpg](evidence/ob05_ultra_posts.jpg) are identified verbatim in [diva_373297.pdf](https://www.diva-portal.org/smash/get/diva2:373297/FULLTEXT01.pdf) *Bilaga 2*: **`Ahlsell HGS A4` stainless threaded rods** welded to the rebar, fitted with **`M6M A4` stainless hex nuts** and Klauke lugs for cathode/reference connections.
@@ -162,24 +163,24 @@ Every downstream count anchors on these verified baseline constants:
 
 | Code | Subsystem | Low | Base | High | Share (Base) | Half-Spread (`(H−L)/2`) |
 |---|---|---:|---:|---:|---:|---:|
-| A1 | Railing — post fasteners (`5`/post exact) | 33 800 | 34 700 | 35 000 | 41.1% | ±600 |
-| A2 | Railing — splices (`14`/splice exact) | 16 300 | 17 700 | 18 800 | 20.9% | ±1 250 |
+| A1 | Railing — post fasteners (`5`/post exact, `1.756 m` c/c) | 34 200 | 34 600 | 34 900 | 41.2% | ±350 |
+| A2 | Railing — splices (`14`/splice exact, 18 segments/side) | 16 600 | 17 200 | 17 600 | 20.5% | ±500 |
 | A3 | Railing — footplates (0 vs. 2.5 km 03–05) | 0 | 0 | 5 700 | 0.0% | **±2 850** |
-| B | Lighting (`348` poles, 35 m exact) | 2 800 | 3 500 | 4 200 | 4.1% | ±700 |
+| B | Lighting (`348` poles, 35 m exact) | 2 800 | 3 500 | 4 200 | 4.2% | ±700 |
 | C | Bearings (`310–340` units) | 2 500 | 3 100 | 4 100 | 3.7% | ±800 |
 | D | Expansion joints (`19` Maurer) | 800 | 1 100 | 1 700 | 1.3% | ±450 |
 | E1 | Drainage (stainless downspouts) | 2 100 | 2 800 | 3 600 | 3.3% | ±750 |
-| E2a | Under-deck cable trays (`7.8–12.1 km`, 4-bolt brackets) | 14 100 | 17 400 | 22 000 | 20.6% | **±3 950** |
+| E2a | Under-deck cable trays (`7.8–10.0 km`, 4-bolt brackets) | 14 100 | 17 400 | 18 100 | 20.7% | **±2 000** |
 | E2b | Cathode threaded rods (`HGS A4`) | 2 200 | 2 700 | 3 200 | 3.2% | ±500 |
 | E3 | Signs, sensors, cabinets & box interior | 800 | 1 500 | 2 500 | 1.8% | ±850 |
-| **TOT** | **Total (≥ M10 structural & equipment)** | **75 400** | **84 500** | **100 800** | **100.0%** | **±12 700 (±14.5%)** |
+| **TOT** | **Total (≥ M10 structural & equipment)** | **76 100** | **83 900** | **95 600** | **100.0%** | **±9 750 (±11.3%)** |
 
-### What Drives the Remaining ±14.5% Spread
-Two bounded unknowns now account for **54% of the remaining uncertainty** (`6 800 / 12 700`):
-1. **Under-deck cable tray length (`±3 950`):** `7.8 km` vs. `9.6 km` vs. `12.1 km`.
-2. **2003–2005 replaced edge beams (`±2 850`):** Whether the `2 500 m` replaced in 2003–2005 reused cast-in pockets (`0`) or switched to 4-bolt footplates (`+5 700`).
+### What Drives the Remaining ±11.3% Spread
+Two bounded unknowns now account for **50% of the remaining uncertainty** (`4 850 / 9 750`):
+1. **2003–2005 replaced edge beams (`±2 850`):** Whether the `2 500 m` replaced in 2003–2005 reused cast-in pockets (`0`) or switched to 4-bolt footplates (`+5 700`). Confirming cast-in drops total uncertainty to **±8.3%** (`76 163–89 901`, proved in `total_bolts_if_all_cast_in`).
+2. **High-bridge CP routing (`±2 000`):** Whether the `1 800 m` of 2016–2019 high-bridge cathodic protection uses exterior under-overhang cable trays (`9 600 m`) or routes inside the `910 m` hollow box girder (`7 800 m`).
 
-Every other subsystem combined (`A1`, `A2`, `B`, `C`, `D`, `E1`, `E2b`, `E3`) contributes only `±5 900` total across 8 independent terms.
+Every other subsystem combined (`A1`, `A2`, `B`, `C`, `D`, `E1`, `E2b`, `E3`) contributes only `±4 900` total across 8 independent terms.
 
 ---
 
