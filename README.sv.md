@@ -9,7 +9,7 @@ Mänskligheten byggde avancerad AI, interaktiva bevisassistenter och högupplös
 Vi har i stället valt att lösa ett äldre och för Sverige mer brådskande öppet problem:
 
 > ***Antal Bultar i Ölandsbron*-problemet** (*"Hur många bultar är det i Ölandsbron?"*)  
-> Bestäm det totala antalet $B(t)$ konstruktions- och utrustningsfästelement ($\ge \text{M8}$) på Ölandsbron (`Bro 8-200-1`, 6 072 m, invigd 30 september 1972) vid tidpunkt $t$, och avgör de två historiska förmodandena i den svenska litteraturen.
+> Bestäm det totala antalet $`B(t)`$ konstruktions- och utrustningsfästelement (≥ M8) på Ölandsbron (`Bro 8-200-1`, 6 072 m, invigd 30 september 1972) vid tidpunkt $`t`$, och avgör de två historiska förmodandena i den svenska litteraturen.
 
 Det här repot kombinerar **svenska brotekniska primärrapporter** (Vägverket, RISE, KTH, LiU), **byggfoton från 1972**, **22-megapixel bult-för-bult-fotoforensik** (2006–2026), en **reproducerbar Python-modell** och ett **maskinverifierat formellt bevis i Lean 4** (noll `sorry`, noll egna axiom) för både **24 januari 1995** och **2026**.
 
@@ -17,14 +17,21 @@ Det här repot kombinerar **svenska brotekniska primärrapporter** (Vägverket, 
 
 ## 1. Formell problemformulering och historiska förmodanden
 
-Låt $B(t) \in \mathbb{N}$ beteckna det totala antalet permanenta mekaniska fästelement ($\ge \text{M8}$ bultar, skruvar, ankarskruvar och bärande gängstänger) monterade på `Bro 8-200-1` vid år $t$ (exklusive betongarmering, spännkabelkilar, tillfälliga hängställningar och interna elektronikskruvar). Två historiska påståenden dominerar litteraturen:
+Låt $`B(t) \in \mathbb{N}`$ beteckna det totala antalet permanenta mekaniska fästelement (≥ M8 bultar, skruvar, ankarskruvar och bärande gängstänger) monterade på `Bro 8-200-1` vid år $`t`$ (exklusive betongarmering, spännkabelkilar, tillfälliga hängställningar och interna elektronikskruvar). Två historiska påståenden dominerar litteraturen:
 
-1. **Förmodande I (*NileCity-förmodandet*, 24 januari 1995):** Sändes i SVT1 i *NileCity 105,6*, avsnitt 2 (Killinggänget — Rude Boy Stig från Glömminge och Bad Boy Rune från Byxelkrok):
-   $$B(1995) = 7\,428\,954$$
-2. **Förmodande II (*20 000-folkloren*, ca 2000-talet–2022):** Cirkulerar brett på svenska triviasajter, forum och 50-årsartiklar (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), omväxlande tillskrivet *Vägverket* eller *Trafikverket* utan primärkälla:
-   $$B(t) \approx 20\,000$$
+**Förmodande I (*NileCity-förmodandet*, 24 januari 1995):** Sändes i SVT1 i *NileCity 105,6*, avsnitt 2 (Killinggänget — Rude Boy Stig från Glömminge och Bad Boy Rune från Byxelkrok):
 
-*(Anmärkning om verkstadsterminologi och hermeneutik: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsnorm (SIS) — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. Även om invändningen är formellt korrekt i verkstadsterminologi framstår det som filologiskt orimligt att Rude Boy Stig från Glömminge avsåg ogängade sprintbultar; i vardagssvenska kallas sexkantsskruv $\ge \text{M8}$ regelmässigt för **bultar**. Vi räknar därför samtliga konstruktions- och utrustningsfästelement $\ge \text{M8}$ och redovisar strikta ogängade bultar separat.)*
+```math
+B(1995) = 7\,428\,954
+```
+
+**Förmodande II (*20 000-folkloren*, ca 2000-talet–2022):** Cirkulerar brett på svenska triviasajter, forum och 50-årsartiklar (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`), omväxlande tillskrivet *Vägverket* eller *Trafikverket* utan primärkälla:
+
+```math
+B(t) \approx 20\,000
+```
+
+*(Anmärkning om verkstadsterminologi och hermeneutik: När frågan ställdes kring Ölandsbrons 50-årsjubileum 2022 rundade Trafikverkets presskommunikatör Felicia Danielsson räkningsproblemet genom strikt svensk verkstadsnorm (SIS) — bron har noll ogängade **bultar**, eftersom fästelementen är gängade **skruvar**. Även om invändningen är formellt korrekt i verkstadsterminologi framstår det som filologiskt orimligt att Rude Boy Stig från Glömminge avsåg ogängade sprintbultar; i vardagssvenska kallas sexkantsskruv ≥ M8 regelmässigt för **bultar**. Vi räknar därför samtliga konstruktions- och utrustningsfästelement ≥ M8 och redovisar strikta ogängade bultar separat.)*
 
 ---
 
@@ -32,28 +39,47 @@ Låt $B(t) \in \mathbb{N}$ beteckna det totala antalet permanenta mekaniska fäs
 
 Under samtliga empiriskt verifierade ingenjörsbegränsningar i [CASE.md](CASE.md) och [SOURCES.md](SOURCES.md) bevisar vi fyra huvudsats-block i [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean):
 
-- **Sats I (Epok 1995 — *NileCity*-sändningskvällen, ±5,4 %):**
-  $$59\,032 \le B(1995) \le 65\,810 \qquad (\text{Bas: } 62\,246,\;\text{mittpunkt } 62\,421 \pm 3\,389)$$
-- **Sats II (Epok 2026 — Nuvarande bro, ±10,5 %):**
-  $$79\,326 \le B(2026) \le 97\,864 \qquad (\text{Bas: } 87\,300,\;\text{mittpunkt } 88\,595 \pm 9\,269)$$
-  Under villkoret att kantbalkarna som byttes 2003–2005 behöll ingjutna ståndare gäller $79\,326 \le B(2026) \le 92\,150$ (**±7,5 %**); under villkoret att kabelstegen dessutom löper kontinuerligt längs hela bron gäller $83\,592 \le B(2026) \le 92\,150$ (**±4,9 %**).
-- **Sats III (Motbevis av Förmodande I och II):**
-  $$112 \cdot B(1995) < 7\,428\,954, \qquad 75 \cdot B(2026) < 7\,428\,954$$
-  $$2{,}95 \cdot 20\,000 < B(1995), \qquad 3{,}95 \cdot 20\,000 < B(2026)$$
-  *NileCity* låg **mer än 112× för högt** när avsnittet sändes (och **>75×** idag). 20 000-folkloren ligger **mer än 2,95× för lågt** redan 1995 och **mer än 3,95× för lågt** idag.
-- **Sats IV (Strikt bulttillväxt, 1995 → 2026):**
-  $$B(2026) - B(1995) \ge 13\,516 \qquad (\text{Bas: } +25\,054\;\text{fästelement } \ge \text{M8})$$
+**Sats I (Epok 1995 — *NileCity*-sändningskvällen, ±5,4 %):**
+
+```math
+59\,032 \le B(1995) \le 65\,810 \qquad (\text{Bas: } 62\,246,\;\text{mittpunkt } 62\,421 \pm 3\,389)
+```
+
+**Sats II (Epok 2026 — Nuvarande bro, ±10,5 %):**
+
+```math
+79\,326 \le B(2026) \le 97\,864 \qquad (\text{Bas: } 87\,300,\;\text{mittpunkt } 88\,595 \pm 9\,269)
+```
+
+Under villkoret att kantbalkarna som byttes 2003–2005 behöll ingjutna ståndare gäller $`79\,326 \le B(2026) \le 92\,150`$ (**±7,5 %**); under villkoret att kabelstegen dessutom löper kontinuerligt längs hela bron gäller $`83\,592 \le B(2026) \le 92\,150`$ (**±4,9 %**).
+
+**Sats III (Motbevis av Förmodande I och II):**
+
+```math
+\begin{aligned}
+112 \cdot B(1995) &< 7\,428\,954, & 75 \cdot B(2026) &< 7\,428\,954 \\
+2{,}95 \cdot 20\,000 &< B(1995), & 3{,}95 \cdot 20\,000 &< B(2026)
+\end{aligned}
+```
+
+*NileCity* låg **mer än 112× för högt** när avsnittet sändes (och **>75×** idag). 20 000-folkloren ligger **mer än 2,95× för lågt** redan 1995 och **mer än 3,95× för lågt** idag.
+
+**Sats IV (Strikt bulttillväxt, 1995 → 2026):**
+
+```math
+B(2026) - B(1995) \ge 13\,516 \qquad (\text{Bas: } +25\,054\;\text{fästelement } \ge \text{M8})
+```
 
 ### Sammanfattande dom
 
 | Definition / påstående | Antal | Status |
 |---|---:|---|
-| **Epok 2026 — Samtliga $\ge \text{M8}$ konstruktions- & utrustningsfästelement** | **87 300** *(bevisat: **79 326–97 864**, ±10,5 %)* | Nuvarande bro (efter 2003–2019 års renoveringar & katodiskt skydd) |
-| **Epok 1995 (24 jan 1995) — När *NileCity* sändes ($\ge \text{M8}$)** | **62 300** *(bevisat: **59 032–65 810**, **±5,4 %**)* | Före katodiskt skydd; nästan dubbelt så snäva gränser som 2026 |
-| **Epok 2026 — Inklusive $<\text{M8}$ klammer för katodiskt skydd** | **~94 300** *(intervall: 84 200–106 800)* | Lägger till ~7 000 små klammer längs 7,8 km kantbalk (`0` år 1995) |
+| **Epok 2026 — Samtliga ≥ M8 konstruktions- & utrustningsfästelement** | **87 300** *(bevisat: **79 326–97 864**, ±10,5 %)* | Nuvarande bro (efter 2003–2019 års renoveringar & katodiskt skydd) |
+| **Epok 1995 (24 jan 1995) — När *NileCity* sändes (≥ M8)** | **62 300** *(bevisat: **59 032–65 810**, **±5,4 %**)* | Före katodiskt skydd; nästan dubbelt så snäva gränser som 2026 |
+| **Epok 2026 — Inklusive < M8 klammer för katodiskt skydd** | **~94 300** *(intervall: 84 200–106 800)* | Lägger till ~7 000 små klammer längs 7,8 km kantbalk (`0` år 1995) |
 | **Strikt svensk verkstads-*bult*** (ogängad sprint) | **~0–500** | Stämmer med Felicia Danielssons terminologiska svar 2022 (*skruv* vs. *bult*) |
 | **Förmodande II — Folkloren *"~20 000"*** (okällade bloggar) | *"~20 000"* | **Motbevisat (>3,95× för lågt idag; >2,95× för lågt 1995).** Publiceras ej av Trafikverket. |
-| **Förmodande I — *NileCity 105,6* (24 jan 1995)** | *7 428 954* | **Motbevisat (>112× för högt sändningskvällen; >75× idag).** Kräver $1\,223\text{ bultar/m}$. |
+| **Förmodande I — *NileCity 105,6* (24 jan 1995)** | *7 428 954* | **Motbevisat (>112× för högt sändningskvällen; >75× idag).** Kräver `1 223` bultar/m. |
 
 ---
 
@@ -62,35 +88,56 @@ Under samtliga empiriskt verifierade ingenjörsbegränsningar i [CASE.md](CASE.m
 Man behöver inte gå sex kilometer med räkneverk. Ölandsbron är en repetitiv betongkonstruktion som styrs av ett fåtal exakta typritningar. Hela antalet följer ur fem tydliga steg:
 
 ### Steg 1 — Varför en betongbro ändå har tiotusentals skruvar och bultar
-Ölandsbron (`Bro 8-200-1`) har **noll bärande stålspann**: dess $6\,072\text{ m}$ består av $801\text{ m}$ västra lågbron ($23$ spann), $910\text{ m}$ högbro i lådbalk ($8$ spann) och $4\,361\text{ m}$ östra lågbron ($124$ spann) — totalt **$155$ spann** och **$156$ stöd** i platsgjuten armerad och förspänd betong.
+Ölandsbron (`Bro 8-200-1`) har **noll bärande stålspann**: dess `6 072 m` består av `801 m` västra lågbron (23 spann), `910 m` högbro i lådbalk (8 spann) och `4 361 m` östra lågbron (124 spann) — totalt **155 spann** och **156 stöd** i platsgjuten armerad och förspänd betong.
 
-Eftersom bron har 4 körfält **utan mitträcke** sitter fästelementen i stålutrustningen som bultas fast i betongen: **två yttre broräcken** ($L_{\text{räcke}} = 2 \times 6\,072\text{ m} = 12\,144\text{ m}$), **belysningsstolpar**, **brolager**, **övergångskonstruktioner**, **rostfria stuprör** och **kabelstegar/katodanslutningar för katodiskt skydd**.
+Eftersom bron har 4 körfält **utan mitträcke** sitter fästelementen i stålutrustningen som bultas fast i betongen: **två yttre broräcken** ($`L_{\text{räcke}} = 2 \times 6\,072\text{ m} = 12\,144\text{ m}`$), **belysningsstolpar**, **brolager**, **övergångskonstruktioner**, **rostfria stuprör** och **kabelstegar/katodanslutningar för katodiskt skydd**.
 
 ### Steg 2 — Exakt ståndarantal från brogeometrin
-Tre oberoende mätningar låser ståndaravståndet $s$:
-1. KTH:s lastanalys (`diva2:431869`, L7049) anger lågbrospannets exakta längd till $L_{\text{spann}} = 35{,}121\text{ m}$, vilket stämmer med Vägverkets $35\text{ m}$ mellan belysningskonsolerna (`diva2:373297`, s. 4).
-2. Direkt pixelräkning på både högbron ([underifran_grid.jpg](evidence/underifran_grid.jpg), 2013) och lågbron (okt 2026) visar **exakt $20$ räckesfack mellan två på varandra följande belysningsstolpar**:
-   $$s = \frac{35{,}121\text{ m}}{20} = 1{,}756\text{ m}, \qquad N_{\text{ståndare}} = \frac{12\,144\text{ m}}{1{,}756\text{ m}} \approx 6\,916 \quad (\text{bevisat } 6\,850 \le N_{\text{ståndare}} \le 6\,980)$$
-3. Hur många skruvar sitter vid varje ståndare? På 22 MP-foton ([ob05_ultra_posts.jpg](evidence/ob05_ultra_posts.jpg)) syns tydligt **2 skruvar** på den nedre W-navföljaren och **2 skruvar** på mellanföljaren, medan den nedåtvända toppföljaren (`UNP 120`) döljer sin infästning utifrån. Vägverkets standardritning `583:2S-bx` (återgiven i FMK:s `Manual-FMK-WB-12-FP-P-18-2015.pdf`, Figur 2 & Sektion A–A) avslöjar den dolda skruven: **1 × `M6S 20×110`** genom ett invändigt svetsat fästöra. Varje ståndare har därmed **exakt $5$ fästelement**:
-   $$A_1 = 5 \cdot N_{\text{ståndare}} \in [34\,250,\; 34\,900] \qquad (\text{Bas: } 34\,580)$$
-   *Notera:* Bara skruvarna mellan ståndare och följare slår alltså 20 000-folkloren med mer än $1{,}7\times$!
+Tre oberoende mätningar låser ståndaravståndet $`s`$:
+
+1. KTH:s lastanalys (`diva2:431869`, L7049) anger lågbrospannets exakta längd till $`L_{\text{spann}} = 35{,}121\text{ m}`$, vilket stämmer med Vägverkets `35 m` mellan belysningskonsolerna (`diva2:373297`, s. 4).
+2. Direkt pixelräkning på både högbron ([underifran_grid.jpg](evidence/underifran_grid.jpg), 2013) och lågbron (okt 2026) visar **exakt 20 räckesfack mellan två på varandra följande belysningsstolpar**:
+
+```math
+s = \frac{35{,}121\text{ m}}{20} = 1{,}756\text{ m}, \qquad N_{\text{ståndare}} = \frac{12\,144\text{ m}}{1{,}756\text{ m}} \approx 6\,916 \quad (\text{bevisat } 6\,850 \le N_{\text{ståndare}} \le 6\,980)
+```
+
+Hur många skruvar sitter vid varje ståndare? På 22 MP-foton ([ob05_ultra_posts.jpg](evidence/ob05_ultra_posts.jpg)) syns tydligt **2 skruvar** på den nedre W-navföljaren och **2 skruvar** på mellanföljaren, medan den nedåtvända toppföljaren (`UNP 120`) döljer sin infästning utifrån. Vägverkets standardritning `583:2S-bx` (återgiven i FMK:s `Manual-FMK-WB-12-FP-P-18-2015.pdf`, Figur 2 & Sektion A–A) avslöjar den dolda skruven: **1 × `M6S 20×110`** genom ett invändigt svetsat fästöra. Varje ståndare har därmed **exakt 5 fästelement**:
+
+```math
+A_1 = 5 \cdot N_{\text{ståndare}} \in [34\,250,\; 34\,900] \qquad (\text{Bas: } 34\,580)
+```
+
+*Notera:* Bara skruvarna mellan ståndare och följare slår alltså 20 000-folkloren med mer än 1,7×!
 
 ### Steg 3 — Skarvarna räknade pixel för pixel (exakt 14 skruvar/skarv)
-Räckesföljarna levereras i $10{,}8\text{ m}$ (6-facks) huvudlängder med $7{,}2\text{ m}$ (4-facks) passbitar vid de $19$ övergångskonstruktionerna. På 22 MP-bilden [ob05_ultra_splice1.jpg](evidence/ob05_ultra_splice1.jpg) och ritning `583:2S-bä` har varje längsskarv **6 skruvar i W-balken + 4 i mellanföljaren + 4 under toppföljaren = exakt 14 skruvar**:
-$$A_2 = 14 \cdot N_{\text{skarvar}} \in [16\,646,\; 17\,640] \qquad (1\,189 \le N_{\text{skarvar}} \le 1\,260,\;\text{Bas: } 17\,150)$$
-Samtidigt visar Vägverkets kantbalkssektion (`diva2:373297` Figur 3) samt foton från 1972 till 2026 att originalståndarna är **ingjutna direkt i betongen** ($0$ fotplatteskruvar), med ett övre säkerhetstillägg $A_3 \le 5\,714$ för de $2\,500\text{ m}$ kantbalk som byttes 2003–2005.
+Räckesföljarna levereras i `10,8 m` (6-facks) huvudlängder med `7,2 m` (4-facks) passbitar vid de 19 övergångskonstruktionerna. På 22 MP-bilden [ob05_ultra_splice1.jpg](evidence/ob05_ultra_splice1.jpg) och ritning `583:2S-bä` har varje längsskarv **6 skruvar i W-balken + 4 i mellanföljaren + 4 under toppföljaren = exakt 14 skruvar**:
+
+```math
+A_2 = 14 \cdot N_{\text{skarvar}} \in [16\,646,\; 17\,640] \qquad (1\,189 \le N_{\text{skarvar}} \le 1\,260,\;\text{Bas: } 17\,150)
+```
+
+Samtidigt visar Vägverkets kantbalkssektion (`diva2:373297` Figur 3) samt foton från 1972 till 2026 att originalståndarna är **ingjutna direkt i betongen** (0 fotplatteskruvar), med ett övre säkerhetstillägg $`A_3 \le 5\,714`$ för de `2 500 m` kantbalk som byttes 2003–2005.
 
 ### Steg 4 — Belysning, brolager, fogar, avvattning och 2009–2019 års katodiska skydd
-- **Belysning ($B$):** $348$ bockade stålstolpar i ett stycke med $35\text{ m}$ delning (noll skruvade armfästen, bekräftat i [ob04_high_2020.jpg](evidence/ob04_high_2020.jpg)), monterade med 4-bults cirkelfläns (1972 års arkivfoton från Kalmar läns museum) samt armaturfäste och lucka ($7\text{–}10$ skruvar/stolpe → $2\,436\text{–}3\,480$).
-- **Brolager ($C$) och övergångskonstruktioner ($D$):** $310\text{–}340$ lager ($260$ rörliga + $50$ fasta enligt Vägverket 2004; $340$ upplagsanordningar enligt RISE 2025/2026) $\times\ 8\text{–}12$ ankarbultar ($2\,480\text{–}4\,080$), plus $19$ Maurer `D180–D360` övergångskonstruktioner $\times\ 40\text{–}90$ skruvar ($760\text{–}1\,710$).
-- **Avvattning ($E_1$):** 22 MP-beskärningen [ob05_drain_clamps.jpg](evidence/ob05_drain_clamps.jpg) visar exakt **$8$ bultar per stuprör** ($2$ i tratten + $2$ i horisontell klammer + $4$ i dubbla vertikala pelarklammer; intervall $6\text{–}9$) över $\sim 342$ stuprör ($1\,980\text{–}3\,240$).
-- **Kabelstegar under brobanan ($E_{2a}$) och katodgängstänger ($E_{2b}$):** För att stoppa kloridkorrosion försågs $7\,800\text{ m}$ (2009–2011) och $1\,800\text{ m}$ (2016–2019) kantbalk med katodiskt skydd (KS). Foton från båda sidor (`ob_05.jpg`, `ob_06.jpg`) samt närbilder från 1 meters håll under spann 49 (Layher 2025) visar **4-bultade tvärkonsoler vid varannan räckesståndare ($2s = 3{,}512\text{ m}$)** plus **4 skarvskruvar per $6\text{ m}$ stegsektion**:
-  $$E_{2a}(L_{\text{stege}}) = 4 \cdot \frac{L_{\text{stege}}}{3{,}512\text{ m}} + 4 \cdot \frac{L_{\text{stege}}}{6{,}0\text{ m}} \approx 1{,}806 \cdot L_{\text{stege}}$$
-  Vår **före/efter-kontroll mellan maj 2015 och feb 2020** ([ob2674_high_2015.jpg](evidence/ob2674_high_2015.jpg) kontra [ob04_high_2020.jpg](evidence/ob04_high_2020.jpg)) bevisar dessutom att den yttre kabelstegen löpte kontinuerligt längs hela $910\text{ m}$ högbro redan i maj 2015 *innan* högbron fick katodiskt skydd (för brons gemensamma databuss och matning), vilket ger $L_{\text{stege}} \in [9\,600,\; 12\,144]\text{ m}$ ($17\,334\text{–}22\,000$ bultar), medan syrafasta katodstänger `Ahlsell HGS A4` ($E_{2b}$) sitter strikt på de $9\,600\text{ m}$ KS-kantbalkarna ($2\,540\text{–}3\,200$).
+- **Belysning ($`B`$):** 348 bockade stålstolpar i ett stycke med `35 m` delning (noll skruvade armfästen, bekräftat i [ob04_high_2020.jpg](evidence/ob04_high_2020.jpg)), monterade med 4-bults cirkelfläns (1972 års arkivfoton från Kalmar läns museum) samt armaturfäste och lucka (`7–10` skruvar/stolpe → `2 436–3 480`).
+- **Brolager ($`C`$) och övergångskonstruktioner ($`D`$):** `310–340` lager (260 rörliga + 50 fasta enligt Vägverket 2004; 340 upplagsanordningar enligt RISE 2025/2026) × `8–12` ankarbultar (`2 480–4 080`), plus 19 Maurer `D180–D360` övergångskonstruktioner × `40–90` skruvar (`760–1 710`).
+- **Avvattning ($`E_1`$):** 22 MP-beskärningen [ob05_drain_clamps.jpg](evidence/ob05_drain_clamps.jpg) visar exakt **8 bultar per stuprör** (2 i tratten + 2 i horisontell klammer + 4 i dubbla vertikala pelarklammer; intervall `6–9`) över ~342 stuprör (`1 980–3 240`).
+- **Kabelstegar under brobanan ($`E_{2a}`$) och katodgängstänger ($`E_{2b}`$):** För att stoppa kloridkorrosion försågs `7 800 m` (2009–2011) och `1 800 m` (2016–2019) kantbalk med katodiskt skydd (KS). Foton från båda sidor (`ob_05.jpg`, `ob_06.jpg`) samt närbilder från 1 meters håll under spann 49 (Layher 2025) visar **4-bultade tvärkonsoler vid varannan räckesståndare ($`2s = 3{,}512\text{ m}`$)** plus **4 skarvskruvar per `6 m` stegsektion**:
+
+```math
+E_{2a}(L_{\text{stege}}) = 4 \cdot \frac{L_{\text{stege}}}{3{,}512\text{ m}} + 4 \cdot \frac{L_{\text{stege}}}{6{,}0\text{ m}} \approx 1{,}806 \cdot L_{\text{stege}}
+```
+
+Vår **före/efter-kontroll mellan maj 2015 och feb 2020** ([ob2674_high_2015.jpg](evidence/ob2674_high_2015.jpg) kontra [ob04_high_2020.jpg](evidence/ob04_high_2020.jpg)) bevisar dessutom att den yttre kabelstegen löpte kontinuerligt längs hela `910 m` högbro redan i maj 2015 *innan* högbron fick katodiskt skydd (för brons gemensamma databuss och matning), vilket ger $`L_{\text{stege}} \in [9\,600,\; 12\,144]\text{ m}`$ (`17 334–22 000` bultar), medan syrafasta katodstänger `Ahlsell HGS A4` ($`E_{2b}`$) sitter strikt på de `9 600 m` KS-kantbalkarna (`2 540–3 200`).
 
 ### Steg 5 — Tillbakaspolning till 24 januari 1995
 Varför är vårt intervall för **1995** (**±5,4 %**) nästan dubbelt så snävt som för **2026** (**±10,5 %**)? RISE:s renoveringshistorik (`diva2:2051441` s. 59) visar att den enda större åtgärden mellan 1972 och 24 januari 1995 var gjutning av betongskal kring 112 lågbro-pelare (1990–1994, noll permanenta bultar) samt målning till 4 körfält (1995, bara färg). Vid tillbakaspolning till sändningskvällen blir de två största moderna osäkerheterna exakt noll:
-$$A_3(1995) = 0, \qquad E_{2a}(1995) = 0, \qquad E_{2b}(1995) = 0$$
+
+```math
+A_3(1995) = 0, \qquad E_{2a}(1995) = 0, \qquad E_{2b}(1995) = 0
+```
+
 Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års variabla hastighetsskyltar och 2009 års likriktarskåp — vilket gör att **broräckena ensamma stod för >75 % av alla bultar på Ölandsbron 1995** (83,1 % i basfallet)!
 
 ---
@@ -107,23 +154,23 @@ Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års vari
 
 ---
 
-## 5. Fullständig delsystemuppdelning ($\ge \text{M8}$)
+## 5. Fullständig delsystemuppdelning (≥ M8)
 
 ### Epok 2026 (Nuvarande bro)
 
 | Kod | Delsystem | Låg | Bas | Hög | Andel (Bas) |
 |---|---|---:|---:|---:|---:|
-| A1 | Broräcke — ståndarinfästningar ($\sim 6\,916$ ståndare $\times$ **5** exakt) | 34 200 | 34 600 | 34 900 | 39,6 % |
-| A2 | Broräcke — längsskarvar ($\sim 1\,225 \times$ **14** exakt) | 16 600 | 17 200 | 17 600 | 19,7 % |
+| A1 | Broräcke — ståndarinfästningar (~6 916 ståndare × **5** exakt) | 34 200 | 34 600 | 34 900 | 39,6 % |
+| A2 | Broräcke — längsskarvar (~1 225 × **14** exakt) | 16 600 | 17 200 | 17 600 | 19,7 % |
 | A3 | Broräcke — fotplattor (ingjutna; hög medger 2,5 km 2003–05) | 0 | 0 | 5 700 | 0,0 % |
 | B | Belysning (`348` bockade stolpar i ett stycke, 4-bultsfläns) | 2 400 | 2 800 | 3 500 | 3,2 % |
 | C | Brolager (`310–340` st, 2 per lågbro-pelare) | 2 500 | 3 100 | 4 100 | 3,6 % |
 | D | Övergångskonstruktioner (`19` Maurer `D180–D360`) | 800 | 1 100 | 1 700 | 1,3 % |
-| E1 | Avvattning ($\sim 342$ rostfria stuprör $\times\ 8$ bultar) | 2 000 | 2 700 | 3 200 | 3,1 % |
+| E1 | Avvattning (~342 rostfria stuprör × `8` bultar) | 2 000 | 2 700 | 3 200 | 3,1 % |
 | E2a | Kabelstegar under brobanan (`9,6–12,1 km`, 4-bultskonsoler) | 17 300 | 21 700 | 22 000 | 24,9 % |
 | E2b | Katodgängstänger (`Ahlsell HGS A4`, `9,6 km` KS) | 2 500 | 2 700 | 3 200 | 3,1 % |
 | E3 | Skyltar (`6` VMS + `4` fasta), `6` likriktarskåp & lådbalk inuti | 900 | 1 400 | 1 900 | 1,6 % |
-| **TOT** | **Totalt ($\ge \text{M8}$ konstruktion & utrustning)** | **79 200** | **87 300** | **97 800** | **100,0 %** |
+| **TOT** | **Totalt (≥ M8 konstruktion & utrustning)** | **79 200** | **87 300** | **97 800** | **100,0 %** |
 
 *(Avrundat till närmaste 100-tal; oavrundade exakta gränser i [proof/OlandsbronBolts.lean](proof/OlandsbronBolts.lean): `79 326–97 864`, bas `87 300`.)*
 
@@ -140,7 +187,7 @@ Dessutom saknades ännu 2016–2019 års Y-stuprör på högbron, 2008 års vari
 | E2a | Kabelstegar under brobanan (KS) | **0** | 0–0 | 21 700 | **+21 700** *(2009–2019)* |
 | E2b | Katodgängstänger (`HGS A4`) | **0** | 0–0 | 2 700 | **+2 700** *(2009–2019)* |
 | E3 | Skyltar, skåp & högbrons lådbalk | 900 | 600–1 300 | 1 400 | **+500** *(6 VMS & 6 likriktare)* |
-| **TOT** | **Totalt ($\ge \text{M8}$)** | **62 300** | **59 000–65 800** *(±5,4 %)* | **87 300** | **+25 000** *(+~7 000 $<\text{M8}$-klammer)* |
+| **TOT** | **Totalt (≥ M8)** | **62 300** | **59 000–65 800** *(±5,4 %)* | **87 300** | **+25 000** *(+~7 000 < M8-klammer)* |
 
 *(Oavrundade exakta Lean 4-gränser för 24 jan 1995: `59 032–65 810`, bas `62 246`, mittpunkt `62 421 ± 3 389` = **±5,4 %**.)*
 
@@ -152,7 +199,7 @@ Eftersom ingen seriös utredning av en radiokomedi-fråga från 1995 är komplet
 
 | Sats | Formellt påstående | Innebörd |
 |---|---|---|
-| `post_spacing_exact_mm` | `35121 / 20 = 1756` | Exakt $1{,}756\text{ m}$ ståndaravstånd |
+| `post_spacing_exact_mm` | `35121 / 20 = 1756` | Exakt `1,756 m` ståndaravstånd |
 | `total_bolts_1995_bounds` | `59032 ≤ m.totalBolts ∧ m.totalBolts ≤ 65810` | **±5,4 %** gränser för 24 jan 1995 |
 | `nilecity_1995_refuted` | `m.totalBolts * 112 < 7428954` | Förmodande I **>112× för högt** sändningskvällen |
 | `blog_20k_1995_refuted` | `59 * 20000 < 20 * m.totalBolts` | Förmodande II **>2,95× för lågt** redan 1995 |
@@ -183,7 +230,7 @@ nix develop -c python3 estimate.py
 
 ## 7. Historisk källgranskning av de två motbevisade förmodandena
 
-1. **Förmodande I (`7 428 954`) — *NileCity 105,6* (SVT1, 24 januari 1995):** Framfört av Killinggänget i avsnitt 2 som utslagsfråga i Rude Boy Stigs och Bad Boy Runes radioprogram *Rub A Dub*. Fördelat över $6\,072\text{ m}$ motsvarar det $1\,223$ bultar per löpmeter armerad betong — mer än $112\times$ den verkliga bron 1995.
+1. **Förmodande I (`7 428 954`) — *NileCity 105,6* (SVT1, 24 januari 1995):** Framfört av Killinggänget i avsnitt 2 som utslagsfråga i Rude Boy Stigs och Bad Boy Runes radioprogram *Rub A Dub*. Fördelat över `6 072 m` motsvarar det `1 223` bultar per löpmeter armerad betong — mer än 112× den verkliga bron 1995.
 2. **Förmodande II (`~20 000`) — Okällad folklore / citogenes (ca 2000-talet–2022):** Vår källgranskning visar att **ingen primärpublikation på `trafikverket.se`**, ingen DiVA-rapport och ingen namngiven broingenjör vid Vägverket eller Trafikverket någonsin har publicerat siffran `20 000`. Talet lever enbart på sekundära triviasajter, forum och 50-årsartiklar (`mittoland.se`, `husbilsresa.se`, `hur.se`, `swedishnomad.com`, `kopingsvik.info`, `fragbite.se`) som växelvis tillskriver siffran *Vägverket* eller *Trafikverket* utan källhänvisning eller beräkning. När Trafikverkets presskommunikatör **Felicia Danielsson** faktiskt fick frågan kring 50-årsjubileet 2022 uppgav hon inte `20 000`, utan påpekade att bron inte har några ogängade *bultar* alls eftersom den är hopskruvad med gängade *skruvar*.
 
 ---
@@ -206,8 +253,8 @@ nix develop -c python3 estimate.py
 
 *(Epok 1995 ligger redan på **±5,4 %**.)* Två binära delfrågor står för **56 %** av den kvarvarande osäkerheten 2026:
 
-- **Öppet problem A (`A3`, ±2 857):** Behöll de $2\,500\text{ m}$ kantbalk som byttes 2003–2005 ingjutna ståndarfickor ($0$) eller gick man över till 4-bultade fotplattor ($+5\,714$)? Bekräftade ingjutna fickor sänker osäkerheten till **±7,5 %**.
-- **Öppet problem B (`E2a`, ±2 333):** Löper den kontinuerliga kabelstegen på båda sidor även längs dessa $2\,500\text{ m}$ ($12{,}1\text{ km}$) eller bryts den ($9{,}6\text{ km}$)? Bekräftas både A och B sjunker osäkerheten till **±4,9 %**.
+- **Öppet problem A (`A3`, ±2 857):** Behöll de `2 500 m` kantbalk som byttes 2003–2005 ingjutna ståndarfickor (0) eller gick man över till 4-bultade fotplattor (`+5 714`)? Bekräftade ingjutna fickor sänker osäkerheten till **±7,5 %**.
+- **Öppet problem B (`E2a`, ±2 333):** Löper den kontinuerliga kabelstegen på båda sidor även längs dessa `2 500 m` (`12,1 km`) eller bryts den (`9,6 km`)? Bekräftas både A och B sjunker osäkerheten till **±4,9 %**.
 
 Bor du nära Kalmar med kamera — eller vill du skicka in en begäran enligt offentlighetsprincipen till Trafikverket (`trafikverket@trafikverket.se`, ange **Bro 8-200-1**) — är Pull Requests som snävar åt Lean 4-gränserna varmt välkomna.
 
